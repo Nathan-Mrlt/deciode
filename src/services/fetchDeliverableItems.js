@@ -68,6 +68,27 @@ export const updateDeliverableItem = async (
   return json.data;
 };
 
+export const updateIsTitleDisplayed = async (
+  deliverableId,
+  deliverableItemId
+) => {
+  const { token } = store.getState().user.value;
+
+  const res = await fetch(
+    `${API_BASE_URL}/deliverables/${deliverableId}/deliverableItems/${deliverableItemId}/isTitleDisplayed`,
+    {
+      method: "PATCH",
+      credentials: "include",
+      headers: { authorization: token },
+    }
+  );
+  const json = await res.json();
+
+  if (!json.success) {
+    throw new Error(json.error || "unknown error");
+  }
+};
+
 export const updatePicture = async (
   deliverableId,
   deliverableItemId,

@@ -80,7 +80,7 @@ export default function Swot({
   useAutoSave(save, toolData, dataLoaded);
 
   const editBar = (
-    <div className="flex flex-row justify-end items-center gap-2">
+    <div className="flex flex-row justify-end items-center gap-2 mb-2">
       <Button
         variant="secondary"
         disabled={isFirst}

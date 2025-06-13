@@ -237,7 +237,7 @@ export default function TextEditor({
   }, [isMobile, mobileView]);
 
   const editBar = (
-    <div className="flex flex-row justify-end items-center gap-2">
+    <div className="flex flex-row justify-end items-center gap-2 mb-2">
       <ButtonUI
         variant="secondary"
         disabled={isFirst}

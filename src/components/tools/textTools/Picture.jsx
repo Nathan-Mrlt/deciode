@@ -14,6 +14,9 @@ import {
   DialogClose,
 } from "@/components/ui/dialog";
 
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
+
 import {
   AlertCircleIcon,
   ImageUpIcon,
@@ -30,11 +33,18 @@ import {
   updatePicture,
   deletePicture,
   renameDeliverableItem,
+  updateIsTitleDisplayed,
 } from "@/services";
 
 import { useFileUpload } from "@/hooks/use-file-upload";
 
-function PictureSettingsDialog({ picture, onUpdatePicture, onDeletePicture }) {
+function PictureSettingsDialog({
+  picture,
+  isTitleDisplayed,
+  onUpdatePicture,
+  onUpdateTitleDisplayed,
+  onDeletePicture,
+}) {
   const maxSizeMB = 5;
   const maxSize = maxSizeMB * 1024 * 1024; // 5MB default
 
@@ -148,6 +158,16 @@ function PictureSettingsDialog({ picture, onUpdatePicture, onDeletePicture }) {
                       <span>{errors[0]}</span>
                     </div>
                   )}
+                  <div className="flex items-center space-x-2">
+                    <Switch
+                      id="isTitleDisplayed"
+                      checked={isTitleDisplayed || false}
+                      onCheckedChange={() => onUpdateTitleDisplayed()}
+                    />
+                    <Label htmlFor="isTitleDisplayed">
+                      Afficher un titre au-dessus de l'image
+                    </Label>
+                  </div>
                 </div>
               </div>
             </DialogDescription>
@@ -173,7 +193,6 @@ export default function Picture({
 
   React.useEffect(() => {
     getDeliverableItem(deliverableId, id).then((deliverableItem) => {
-      console.log(deliverableItem);
       const { title, data } = deliverableItem;
       setToolData(data);
       setToolTitle(title);
@@ -188,16 +207,24 @@ export default function Picture({
 
   const handleUpdatePicture = (formData) => {
     updatePicture(deliverableId, id, formData).then((picture) =>
-      setToolData(picture)
+      setToolData({ ...toolData, picture })
+    );
+  };
+
+  const handleUpdateTitleDisplayed = () => {
+    updateIsTitleDisplayed(deliverableId, id).then(() =>
+      setToolData({ ...toolData, isTitleDisplayed: !toolData.isTitleDisplayed })
     );
   };
 
   const handleDeletePicture = () => {
-    deletePicture(deliverableId, id).then(() => setToolData(null));
+    deletePicture(deliverableId, id).then(() =>
+      setToolData({ ...toolData, picture: null })
+    );
   };
 
   const editBar = (
-    <div className="flex flex-row justify-end items-center gap-2">
+    <div className="flex flex-row justify-end items-center gap-2 mb-2">
       <Button
         variant="secondary"
         disabled={isFirst}
@@ -215,8 +242,10 @@ export default function Picture({
         <ChevronDown />
       </Button>
       <PictureSettingsDialog
-        picture={toolData}
+        picture={toolData?.picture}
+        isTitleDisplayed={toolData?.isTitleDisplayed}
         onUpdatePicture={handleUpdatePicture}
+        onUpdateTitleDisplayed={handleUpdateTitleDisplayed}
         onDeletePicture={handleDeletePicture}
       />
       <Button
@@ -231,18 +260,20 @@ export default function Picture({
     </div>
   );
 
+  const titleSection = editMode ? (
+    <Title title={toolTitle} onRename={handleRenameDeliverableItem} />
+  ) : (
+    <h2 className="scroll-m-20 text-xl font-semibold tracking-tight mb-2">
+      {toolTitle}
+    </h2>
+  );
+
   return (
     <div className="w-full mt-6">
       {editMode && editBar}
       <div className="flex flex-col gap-4">
-        {editMode ? (
-          <Title title={toolTitle} onRename={handleRenameDeliverableItem} />
-        ) : (
-          <h2 className="scroll-m-20 text-xl font-semibold tracking-tight mb-2">
-            {toolTitle}
-          </h2>
-        )}
-        {toolData ? (
+        {toolData?.isTitleDisplayed && titleSection}
+        {toolData?.picture ? (
           <Image
             src={toolData.url}
             width={toolData.width}
