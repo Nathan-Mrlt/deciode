@@ -104,6 +104,18 @@ router.patch(
   deliverableItemController.updateItem
 );
 
+router.patch(
+  "/:deliverableId/deliverableItems/:deliverableItemId/isTitleDisplayed",
+  validateFields(
+    [
+      { name: "deliverableId", type: "string" },
+      { name: "deliverableItemId", type: "string" },
+    ],
+    "params"
+  ),
+  deliverableItemController.updateIsTitleDisplayed
+);
+
 // Uploader une image dans un item picture
 router.patch(
   "/:deliverableId/deliverableItems/:deliverableItemId/picture",

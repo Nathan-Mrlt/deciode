@@ -115,7 +115,10 @@
   {
     "itemType": "picture",
     "title": "Image d'illustration",
-    "initialValue": {}
+    "initialValue": {
+      "isTitleDisplayed": false,
+      "picture": {}
+    }
   },
   {
     "itemType": "pestel",

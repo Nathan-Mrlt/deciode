@@ -182,8 +182,8 @@ exports.updatePicture = async (req, res) => {
     }
 
     // 2. Supprimer la photo s'il y en a une
-    if (deliverableItem.data) {
-      await cloudinary.uploader.destroy(deliverableItem.data.id);
+    if (deliverableItem.data.picture) {
+      await cloudinary.uploader.destroy(deliverableItem.data.picture.id);
     }
 
     // 3. Uploader la photo
@@ -194,10 +194,51 @@ exports.updatePicture = async (req, res) => {
     const picture = { url: secure_url, width, height, format, id: public_id };
 
     // 4. sauvegarder la photo
-    deliverableItem.data = picture;
+    deliverableItem.data.picture = picture;
     await deliverableItem.save();
 
     res.json({ success: true, data: picture });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ success: false, error: "internal servor error" });
+  }
+};
+
+exports.updateIsTitleDisplayed = async (req, res) => {
+  try {
+    const { userId } = req.user;
+    const { deliverableId, deliverableItemId } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(deliverableId)) {
+      return res.status(400).json({
+        success: false,
+        error: `deliverableId ${deliverableId} is not a valid id`,
+      });
+    }
+
+    if (!mongoose.Types.ObjectId.isValid(deliverableItemId)) {
+      return res.status(400).json({
+        success: false,
+        error: `deliverableItemId ${deliverableItemId} is not a valid id`,
+      });
+    }
+
+    const deliverableItem = await DeliverableItem.findOne({
+      _id: deliverableItemId,
+      createdBy: userId,
+    });
+
+    if (!deliverableItem) {
+      return res
+        .status(404)
+        .json({ success: false, error: "deliverableItem not found" });
+    }
+
+    deliverableItem.isTitleDisplayed = !deliverableItem.isTitleDisplayed;
+
+    await deliverableItem.save();
+
+    res.json({ success: true });
   } catch (error) {
     console.error(error);
     res.status(500).json({ success: false, error: "internal servor error" });
@@ -338,15 +379,15 @@ exports.deletePicture = async (req, res) => {
         .json({ success: false, error: "deliverableItem not found" });
     }
 
-    if (!deliverableItem.data) {
+    if (!deliverableItem.data.picture) {
       return res
         .status(404)
         .json({ success: false, error: "picture not found" });
     }
 
-    await cloudinary.uploader.destroy(deliverableItem.data.id);
+    await cloudinary.uploader.destroy(deliverableItem.data.picture.id);
 
-    deliverableItem.data = {};
+    deliverableItem.data.picture = {};
     await deliverableItem.save();
 
     res.json({ success: true });
