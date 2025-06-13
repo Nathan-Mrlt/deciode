@@ -1,0 +1,141 @@
+[
+  {
+    "itemType": "textEditor",
+    "title": "Editeur de texte",
+    "initialValue": {
+      "type": "doc",
+      "content": []
+    }
+  },
+  {
+    "itemType": "swot",
+    "title": "Matrice SWOT",
+    "initialValue": {
+      "strenghts": [],
+      "weaknesses": [],
+      "opportunities": [],
+      "threats": []
+    }
+  },
+  {
+    "itemType": "intentionCapacity",
+    "title": "Matrice d'analyse des intentions et des capacités",
+    "initialValue": {
+      "realThreats": [],
+      "deceptions": [],
+      "futureIntents": [],
+      "covertDevs": [],
+      "absences": [],
+      "weakThreats": [],
+      "potentialPartners": [],
+      "veryWeaks": [],
+      "noThreats": []
+    }
+  },
+  {
+    "itemType": "bcg2",
+    "title": "Matrice BCG 2",
+    "initialValue": {
+      "specialisations": [],
+      "fragmentations": [],
+      "volumes": [],
+      "stalemates": []
+    }
+  },
+  {
+    "itemType": "mindmap",
+    "title": "Carte mentale",
+    "initialValue": {
+      "nodes": [],
+      "edges": []
+    }
+  },
+  {
+    "itemType": "criticalChanges",
+    "title": "Matric des changements critiques",
+    "initialValue": {
+      "lowControlHighImpact": [],
+      "highControlHighImpact": [],
+      "lowControlLowImpact": [],
+      "highControlLowImpact": []
+    }
+  },
+  {
+    "itemType": "barChart",
+    "title": "Graphique en barres",
+    "initialValue": {
+      "displayLayout": "horizontal",
+      "seriesName": "Chiffre d'affaires",
+      "color": "#777764",
+      "prefix": "",
+      "sufix": " k€",
+      "displayValues": true,
+      "chartData": [
+        {
+          "label": "Acteur 1",
+          "value": 300
+        },
+        {
+          "label": "Acteur 2",
+          "value": 200
+        },
+        {
+          "label": "Acteur 3",
+          "value": 50
+        }
+      ]
+    }
+  },
+  {
+    "itemType": "pieChart",
+    "title": "Graphique en camembert",
+    "initialValue": {
+      "displayLayout": "pie",
+      "seriesName": "Chiffre d'affaires",
+      "color": "#777764",
+      "prefix": "",
+      "sufix": " k€",
+      "displayValues": true,
+      "chartData": [
+        {
+          "label": "Acteur 1",
+          "value": 300
+        },
+        {
+          "label": "Acteur 2",
+          "value": 200
+        },
+        {
+          "label": "Acteur 3",
+          "value": 50
+        }
+      ]
+    }
+  },
+  {
+    "itemType": "picture",
+    "title": "Image d'illustration",
+    "initialValue": {}
+  },
+  {
+    "itemType": "pestel",
+    "title": "Analyse PESTEL",
+    "initialValue": {
+      "political": [],
+      "economic": [],
+      "social": [],
+      "technology": [],
+      "environment": [],
+      "legal": []
+    }
+  },
+  {
+    "itemType": "changesIntensity",
+    "title": "Analyse de l'intensité des changements",
+    "initialValue": {
+      "weak": [],
+      "emerging": [],
+      "strong": []
+    }
+  }
+]
