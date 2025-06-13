@@ -14,6 +14,7 @@ export default function GeneralLayout({ children }) {
             height={179}
             alt="logo"
             className="h-full w-auto"
+            priority
           />
         </Link>
         <UserMenu />
