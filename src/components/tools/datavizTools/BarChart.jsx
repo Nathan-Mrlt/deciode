@@ -146,7 +146,8 @@ function ChartSettings({ onUpdate, toolData }) {
                           value={chartData[i].value}
                           onChange={(e) => {
                             const chartDataCopy = [...chartData];
-                            chartDataCopy[i].value = e.target.value;
+                            chartDataCopy[i].value =
+                              parseFloat(e.target.value) || 0;
                             setChartData(chartDataCopy);
                           }}
                         />
@@ -218,6 +219,7 @@ export default function BarChart({
   };
 
   const handleSave = (data) => {
+    console.log(data);
     updateDeliverableItem(deliverableId, id, data).then(() =>
       setToolData(data)
     );
