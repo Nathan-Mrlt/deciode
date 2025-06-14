@@ -2,6 +2,7 @@ import * as React from "react";
 import Image from "next/image";
 
 import { Title } from "../Title";
+import { EditBar } from "../EditBar";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -23,9 +24,6 @@ import {
   XIcon,
   Settings,
   Image as LucideImage,
-  ChevronDown,
-  ChevronUp,
-  Trash2,
 } from "lucide-react";
 
 import {
@@ -223,43 +221,6 @@ export default function Picture({
     );
   };
 
-  const editBar = (
-    <div className="flex flex-row justify-end items-center gap-2 mb-2">
-      <Button
-        variant="secondary"
-        disabled={isFirst}
-        size="icon"
-        onClick={() => onMoveDown(id)}
-      >
-        <ChevronUp />
-      </Button>
-      <Button
-        variant="secondary"
-        disabled={isLast}
-        size="icon"
-        onClick={() => onMoveUp(id)}
-      >
-        <ChevronDown />
-      </Button>
-      <PictureSettingsDialog
-        picture={toolData?.picture}
-        isTitleDisplayed={toolData?.isTitleDisplayed}
-        onUpdatePicture={handleUpdatePicture}
-        onUpdateTitleDisplayed={handleUpdateTitleDisplayed}
-        onDeletePicture={handleDeletePicture}
-      />
-      <Button
-        variant="secondary"
-        size="icon"
-        onClick={() => {
-          onDelete(id);
-        }}
-      >
-        <Trash2 />
-      </Button>
-    </div>
-  );
-
   const titleSection = editMode ? (
     <Title title={toolTitle} onRename={handleRenameDeliverableItem} />
   ) : (
@@ -270,7 +231,24 @@ export default function Picture({
 
   return (
     <div className="w-full mt-6">
-      {editMode && editBar}
+      {editMode && (
+        <EditBar
+          deliverableItemId={id}
+          isFirst={isFirst}
+          isLast={isLast}
+          onMoveDown={onMoveDown}
+          onMoveUp={onMoveUp}
+          onDelete={onDelete}
+        >
+          <PictureSettingsDialog
+            picture={toolData?.picture}
+            isTitleDisplayed={toolData?.isTitleDisplayed}
+            onUpdatePicture={handleUpdatePicture}
+            onUpdateTitleDisplayed={handleUpdateTitleDisplayed}
+            onDeletePicture={handleDeletePicture}
+          />
+        </EditBar>
+      )}
       <div className="flex flex-col gap-4">
         {toolData?.isTitleDisplayed && titleSection}
         {toolData?.picture ? (

@@ -69,19 +69,9 @@ import "@/components/tiptap-templates/simple/simple-editor.scss";
 import { getDeliverableItem, updateDeliverableItem } from "@/services";
 import debounce from "lodash.debounce";
 
-import { ChevronUp, ChevronDown, Trash2 } from "lucide-react";
+import { EditBar } from "../EditBar";
 
-import { Button as ButtonUI } from "@/components/ui/button";
-
-const MainToolbarContent = ({
-  onHighlighterClick,
-  onLinkClick,
-  isMobile,
-  index,
-  onMoveDown,
-  onMoveUp,
-  onDelete,
-}) => {
+const MainToolbarContent = ({ onHighlighterClick, onLinkClick, isMobile }) => {
   return (
     <>
       <Spacer />
@@ -236,33 +226,18 @@ export default function TextEditor({
     }
   }, [isMobile, mobileView]);
 
-  const editBar = (
-    <div className="flex flex-row justify-end items-center gap-2 mb-2">
-      <ButtonUI
-        variant="secondary"
-        disabled={isFirst}
-        size="icon"
-        onClick={() => onMoveDown(id)}
-      >
-        <ChevronUp />
-      </ButtonUI>
-      <ButtonUI
-        variant="secondary"
-        disabled={isLast}
-        size="icon"
-        onClick={() => onMoveUp(id)}
-      >
-        <ChevronDown />
-      </ButtonUI>
-      <ButtonUI variant="secondary" size="icon" onClick={() => onDelete(id)}>
-        <Trash2 />
-      </ButtonUI>
-    </div>
-  );
-
   return (
     <div className="w-full mt-6">
-      {editMode && editBar}
+      {editMode && (
+        <EditBar
+          deliverableItemId={id}
+          isFirst={isFirst}
+          isLast={isLast}
+          onMoveDown={onMoveDown}
+          onMoveUp={onMoveUp}
+          onDelete={onDelete}
+        />
+      )}
       <EditorContext.Provider value={{ editor }}>
         <Toolbar
           ref={toolbarRef}

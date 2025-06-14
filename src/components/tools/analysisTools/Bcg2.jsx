@@ -3,6 +3,7 @@ import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { Item } from "../Item";
 import { Title } from "../Title";
+import { EditBar } from "../EditBar";
 import {
   getDeliverableItem,
   updateDeliverableItem,
@@ -10,8 +11,6 @@ import {
 } from "@/services";
 import { useAutoSave } from "@/hooks/useAutoSave";
 import { generateId } from "@/utils";
-
-import { ChevronDown, ChevronUp, Trash2 } from "lucide-react";
 
 export default function Bcg2({
   id,
@@ -78,33 +77,18 @@ export default function Bcg2({
 
   useAutoSave(save, toolData, dataLoaded);
 
-  const editBar = (
-    <div className="flex flex-row justify-end items-center gap-2 mb-2">
-      <Button
-        variant="secondary"
-        disabled={isFirst}
-        size="icon"
-        onClick={() => onMoveDown(id)}
-      >
-        <ChevronUp />
-      </Button>
-      <Button
-        variant="secondary"
-        disabled={isLast}
-        size="icon"
-        onClick={() => onMoveUp(id)}
-      >
-        <ChevronDown />
-      </Button>
-      <Button variant="secondary" size="icon" onClick={() => onDelete(id)}>
-        <Trash2 />
-      </Button>
-    </div>
-  );
-
   return (
     <div className="w-full mt-6">
-      {editMode && editBar}
+      {editMode && (
+        <EditBar
+          deliverableItemId={id}
+          isFirst={isFirst}
+          isLast={isLast}
+          onMoveDown={onMoveDown}
+          onMoveUp={onMoveUp}
+          onDelete={onDelete}
+        />
+      )}
       <div className="flex flex-col gap-4">
         {editMode ? (
           <Title title={toolTitle} onRename={handleRenameDeliverableItem} />

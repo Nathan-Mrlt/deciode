@@ -2,6 +2,7 @@ import * as React from "react";
 
 import { Button } from "@/components/ui/button";
 import { Title } from "../Title";
+import { EditBar } from "../EditBar";
 
 import {
   getDeliverableItem,
@@ -9,7 +10,7 @@ import {
   renameDeliverableItem,
 } from "@/services";
 
-import { ChevronDown, ChevronUp, Trash2, Settings } from "lucide-react";
+import { Settings } from "lucide-react";
 
 import {
   Bar,
@@ -236,34 +237,22 @@ export default function BarChart({
     return toolData && Object.fromEntries(config);
   };
 
-  const editBar = (
-    <div className="flex flex-row justify-end items-center gap-2 mb-2">
-      <Button
-        variant="secondary"
-        disabled={isFirst}
-        size="icon"
-        onClick={() => onMoveDown(id)}
-      >
-        <ChevronUp />
-      </Button>
-      <Button
-        variant="secondary"
-        disabled={isLast}
-        size="icon"
-        onClick={() => onMoveUp(id)}
-      >
-        <ChevronDown />
-      </Button>
-      {toolData && <ChartSettings toolData={toolData} onUpdate={handleSave} />}
-      <Button variant="secondary" size="icon" onClick={() => onDelete(id)}>
-        <Trash2 />
-      </Button>
-    </div>
-  );
-
   return (
     <div className="w-full mt-6">
-      {editMode && editBar}
+      {editMode && (
+        <EditBar
+          deliverableItemId={id}
+          isFirst={isFirst}
+          isLast={isLast}
+          onMoveDown={onMoveDown}
+          onMoveUp={onMoveUp}
+          onDelete={onDelete}
+        >
+          {toolData && (
+            <ChartSettings toolData={toolData} onUpdate={handleSave} />
+          )}
+        </EditBar>
+      )}
       <div className="flex flex-col gap-4">
         {editMode ? (
           <Title title={toolTitle} onRename={handleRenameDeliverableItem} />
