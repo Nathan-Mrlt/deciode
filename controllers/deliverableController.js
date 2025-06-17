@@ -1,4 +1,5 @@
 const { Deliverable, DeliverableItem } = require("../models");
+const { deliverableService } = require("../services");
 const mongoose = require("mongoose");
 const cloudinary = require("cloudinary").v2;
 const fs = require("fs");
@@ -7,14 +8,17 @@ exports.getAll = async (req, res) => {
   try {
     const { userId } = req.user;
 
-    const deliverables = await Deliverable.find({ createdBy: userId })
-      .populate({ path: "createdBy", select: ["firstname", "lastname"] })
-      .select("-deliverableItems");
+    const data = await deliverableService.findDeliverables(userId);
 
-    res.json({ success: true, data: deliverables });
+    res.json({ success: true, data });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ success: false, error: "internal servor error" });
+
+    error.code
+      ? res.status(error.code).json({ success: false, error: error.message })
+      : res
+          .status(500)
+          .json({ success: false, error: "internal servor error" });
   }
 };
 
@@ -23,17 +27,20 @@ exports.get = async (req, res) => {
     const { userId } = req.user;
     const { deliverableId } = req.params;
 
-    const deliverable = await Deliverable.findOne({
-      createdBy: userId,
-      _id: deliverableId,
-    })
-      .populate({ path: "deliverableItems", select: ["itemType"] })
-      .select("-createdAt -createdBy -updatedAt");
+    const data = await deliverableService.findDeliverable(
+      deliverableId,
+      userId
+    );
 
-    res.json({ success: true, data: deliverable });
+    res.json({ success: true, data });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ success: false, error: "internal servor error" });
+
+    error.code
+      ? res.status(error.code).json({ success: false, error: error.message })
+      : res
+          .status(500)
+          .json({ success: false, error: "internal servor error" });
   }
 };
 
@@ -42,25 +49,21 @@ exports.create = async (req, res) => {
     const { userId } = req.user;
     const { name, template } = req.body;
 
-    if (template !== "custom") {
-      return res.status(400).json({
-        success: false,
-        error: `template ${template} is not a valid template`,
-      });
-    }
-
-    const newDeliverable = new Deliverable({
+    const deliverableId = await deliverableService.createDeliverable(
+      userId,
       name,
-      createdBy: userId,
-      deliverableItems: [],
-    });
+      template
+    );
 
-    const { _id } = await newDeliverable.save();
-
-    res.status(201).json({ success: true, data: { _id } });
+    res.status(201).json({ success: true, data: { _id: deliverableId } });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ success: false, error: "internal servor error" });
+
+    error.code
+      ? res.status(error.code).json({ success: false, error: error.message })
+      : res
+          .status(500)
+          .json({ success: false, error: "internal servor error" });
   }
 };
 
@@ -69,34 +72,17 @@ exports.delete = async (req, res) => {
     const { userId } = req.user;
     const { deliverableId } = req.params;
 
-    if (!mongoose.Types.ObjectId.isValid(deliverableId)) {
-      return res.status(400).json({
-        success: false,
-        error: `deliverableId ${deliverableId} is not a valid id`,
-      });
-    }
-
-    const deliverable = await Deliverable.findOne({
-      _id: deliverableId,
-      createdBy: userId,
-    });
-
-    if (!deliverable) {
-      return res.status(404).json({
-        success: false,
-        error: "deliverable not found",
-      });
-    }
-
-    const { deliverableItems } = deliverable;
-    await DeliverableItem.deleteMany({ _id: { $in: deliverableItems } });
-
-    await deliverable.deleteOne();
+    await deliverableService.deleteDeliverable(deliverableId, userId);
 
     res.json({ success: true });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ success: false, error: "internal servor error" });
+
+    error.code
+      ? res.status(error.code).json({ success: false, error: error.message })
+      : res
+          .status(500)
+          .json({ success: false, error: "internal servor error" });
   }
 };
 
@@ -106,27 +92,21 @@ exports.updateItems = async (req, res) => {
     const { deliverableId } = req.params;
     const { deliverableItems } = req.body;
 
-    if (!mongoose.Types.ObjectId.isValid(deliverableId)) {
-      return res.status(400).json({
-        success: false,
-        error: `deliverableId ${deliverableId} is not a valid id`,
-      });
-    }
-
-    const result = await Deliverable.findOneAndUpdate(
-      { _id: deliverableId, createdBy: userId },
-      { deliverableItems },
-      { new: true }
+    const data = await deliverableService.updateDeliverableItems(
+      deliverableId,
+      userId,
+      deliverableItems
     );
 
-    if (!result) {
-      res.status(404).json({ success: false, error: "deliverable not found" });
-    }
-
-    res.json({ success: true, data: result });
+    res.json({ success: true, data });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ success: false, error: "internal servor error" });
+
+    error.code
+      ? res.status(error.code).json({ success: false, error: error.message })
+      : res
+          .status(500)
+          .json({ success: false, error: "internal servor error" });
   }
 };
 
@@ -136,27 +116,21 @@ exports.rename = async (req, res) => {
     const { deliverableId } = req.params;
     const { name } = req.body;
 
-    const result = await Deliverable.findOneAndUpdate(
-      {
-        _id: deliverableId,
-        createdBy: userId,
-      },
-      {
-        name,
-      },
-      { new: true }
+    const savedName = await deliverableService.renameDeliverable(
+      deliverableId,
+      userId,
+      name
     );
 
-    if (!result) {
-      return res
-        .status(404)
-        .json({ success: false, error: "deliverable not found" });
-    }
-
-    res.json({ success: true, data: { name: result.name } });
+    res.json({ success: true, data: { name: savedName } });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ success: false, error: "internal servor error" });
+
+    error.code
+      ? res.status(error.code).json({ success: false, error: error.message })
+      : res
+          .status(500)
+          .json({ success: false, error: "internal servor error" });
   }
 };
 
