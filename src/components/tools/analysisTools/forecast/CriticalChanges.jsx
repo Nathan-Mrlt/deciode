@@ -1,9 +1,9 @@
 import * as React from "react";
 
 import { Button } from "@/components/ui/button";
-import { Item } from "../Item";
-import { Title } from "../Title";
-import { EditBar } from "../EditBar";
+import { Item } from "@/components/tools/Item";
+import { Title } from "@/components/tools/Title";
+import { EditBar } from "@/components/tools/EditBar";
 import {
   getDeliverableItem,
   updateDeliverableItem,
@@ -12,7 +12,7 @@ import {
 import { useAutoSave } from "@/hooks/useAutoSave";
 import { generateId } from "@/utils";
 
-export default function Bcg2({
+export default function CriticalChanges({
   id,
   deliverableId,
   editMode,
@@ -103,30 +103,25 @@ export default function Bcg2({
 
           {/* En-têtes supérieurs */}
           <div className="bg-gray-50 text-center col-span-3 p-4 font-semibold border-b border-gray-200">
-            👍 Avantage concurrentiel
+            Faible degré de maîtrise
           </div>
           <div className="bg-gray-50 text-center col-span-3 p-4 font-semibold border-b border-gray-200">
-            👎 Pas d'avantage concurrentiel
+            Haut degré de maîtrise
           </div>
 
           {/* En-tête gauche - Différenciation */}
           <div className="bg-gray-50 flex items-center justify-center p-4 font-semibold border-r border-gray-200">
-            👍 Différenciation
+            Haut degré de criticité
           </div>
 
-          {/* Quadrants principaux */}
-          {/* Spécialisation */}
           <div className="min-h-60 col-span-3 p-4 flex flex-col justify-between transition-all hover:bg-gray-50">
-            <h3 className="font-semibold py-2 text-sm uppercase text-gray-800 border-b border-gray-200 mb-2">
-              Spécialisation
-            </h3>
             <ul className="space-y-2 flex-grow">
-              {toolData?.specialisations.map((specialisation) => (
+              {toolData?.lowControlHighImpact.map((element) => (
                 <Item
-                  key={specialisation.id}
-                  id={specialisation.id}
-                  content={specialisation.content}
-                  itemType="specialisations"
+                  key={element.id}
+                  id={element.id}
+                  content={element.content}
+                  itemType="lowControlHighImpact"
                   onUpdate={handleUpdateElement}
                   onDelete={handleDeleteElement}
                   editMode={editMode}
@@ -137,25 +132,21 @@ export default function Bcg2({
               <Button
                 variant="outline"
                 className="w-full mt-2"
-                onClick={() => handleAddElement("specialisations")}
+                onClick={() => handleAddElement("lowControlHighImpact")}
               >
                 Ajouter
               </Button>
             )}
           </div>
 
-          {/* Fragmentation */}
           <div className="min-h-60 col-span-3 p-4 flex flex-col justify-between transition-all hover:bg-gray-50">
-            <h3 className="font-semibold py-2 text-sm uppercase text-gray-800 border-b border-gray-200 mb-2">
-              Fragmentation
-            </h3>
             <ul className="space-y-2 flex-grow">
-              {toolData?.fragmentations.map((fragmentation) => (
+              {toolData?.highControlHighImpact.map((element) => (
                 <Item
-                  key={fragmentation.id}
-                  id={fragmentation.id}
-                  content={fragmentation.content}
-                  itemType="fragmentations"
+                  key={element.id}
+                  id={element.id}
+                  content={element.content}
+                  itemType="highControlHighImpact"
                   onUpdate={handleUpdateElement}
                   onDelete={handleDeleteElement}
                   editMode={editMode}
@@ -166,30 +157,25 @@ export default function Bcg2({
               <Button
                 variant="outline"
                 className="w-full mt-2"
-                onClick={() => handleAddElement("fragmentations")}
+                onClick={() => handleAddElement("highControlHighImpact")}
               >
                 Ajouter
               </Button>
             )}
           </div>
 
-          {/* En-tête gauche - Pas de différenciation */}
           <div className="bg-gray-50 flex items-center justify-center p-4 font-semibold border-r border-gray-200">
-            👎 Pas de différenciation
+            Faible degré de criticité
           </div>
 
-          {/* Volume */}
           <div className="min-h-60 col-span-3 p-4 flex flex-col justify-between transition-all hover:bg-gray-50">
-            <h3 className="font-semibold py-2 text-sm uppercase text-gray-800 border-b border-gray-200 mb-2">
-              Volume
-            </h3>
             <ul className="space-y-2 flex-grow">
-              {toolData?.volumes.map((volume) => (
+              {toolData?.lowControlLowImpact.map((element) => (
                 <Item
-                  key={volume.id}
-                  id={volume.id}
-                  content={volume.content}
-                  itemType="volumes"
+                  key={element.id}
+                  id={element.id}
+                  content={element.content}
+                  itemType="lowControlLowImpact"
                   onUpdate={handleUpdateElement}
                   onDelete={handleDeleteElement}
                   editMode={editMode}
@@ -200,7 +186,7 @@ export default function Bcg2({
               <Button
                 variant="outline"
                 className="w-full mt-2"
-                onClick={() => handleAddElement("volumes")}
+                onClick={() => handleAddElement("lowControlLowImpact")}
               >
                 Ajouter
               </Button>
@@ -209,16 +195,13 @@ export default function Bcg2({
 
           {/* Impasse */}
           <div className="min-h-60 col-span-3 p-4 flex flex-col justify-between transition-all hover:bg-gray-50">
-            <h3 className="font-semibold py-2 text-sm uppercase text-gray-800 border-b border-gray-200 mb-2">
-              Impasse
-            </h3>
             <ul className="space-y-2 flex-grow">
-              {toolData?.stalemates.map((stalemate) => (
+              {toolData?.highControlLowImpact.map((element) => (
                 <Item
-                  key={stalemate.id}
-                  id={stalemate.id}
-                  content={stalemate.content}
-                  itemType="stalemates"
+                  key={element.id}
+                  id={element.id}
+                  content={element.content}
+                  itemType="highControlLowImpact"
                   onUpdate={handleUpdateElement}
                   onDelete={handleDeleteElement}
                   editMode={editMode}
@@ -229,7 +212,7 @@ export default function Bcg2({
               <Button
                 variant="outline"
                 className="w-full mt-2"
-                onClick={() => handleAddElement("stalemates")}
+                onClick={() => handleAddElement("highControlLowImpact")}
               >
                 Ajouter
               </Button>

@@ -1,9 +1,9 @@
 import * as React from "react";
 
 import { Button } from "@/components/ui/button";
-import { Item } from "../Item";
-import { Title } from "../Title";
-import { EditBar } from "../EditBar";
+import { Item } from "@/components/tools/Item";
+import { Title } from "@/components/tools/Title";
+import { EditBar } from "@/components/tools/EditBar";
 import {
   getDeliverableItem,
   updateDeliverableItem,
@@ -12,7 +12,7 @@ import {
 import { useAutoSave } from "@/hooks/useAutoSave";
 import { generateId } from "@/utils";
 
-export default function CriticalChanges({
+export default function Bcg2({
   id,
   deliverableId,
   editMode,
@@ -103,25 +103,30 @@ export default function CriticalChanges({
 
           {/* En-têtes supérieurs */}
           <div className="bg-gray-50 text-center col-span-3 p-4 font-semibold border-b border-gray-200">
-            Faible degré de maîtrise
+            👍 Avantage concurrentiel
           </div>
           <div className="bg-gray-50 text-center col-span-3 p-4 font-semibold border-b border-gray-200">
-            Haut degré de maîtrise
+            👎 Pas d'avantage concurrentiel
           </div>
 
           {/* En-tête gauche - Différenciation */}
           <div className="bg-gray-50 flex items-center justify-center p-4 font-semibold border-r border-gray-200">
-            Haut degré de criticité
+            👍 Différenciation
           </div>
 
+          {/* Quadrants principaux */}
+          {/* Spécialisation */}
           <div className="min-h-60 col-span-3 p-4 flex flex-col justify-between transition-all hover:bg-gray-50">
+            <h3 className="font-semibold py-2 text-sm uppercase text-gray-800 border-b border-gray-200 mb-2">
+              Spécialisation
+            </h3>
             <ul className="space-y-2 flex-grow">
-              {toolData?.lowControlHighImpact.map((element) => (
+              {toolData?.specialisations.map((specialisation) => (
                 <Item
-                  key={element.id}
-                  id={element.id}
-                  content={element.content}
-                  itemType="lowControlHighImpact"
+                  key={specialisation.id}
+                  id={specialisation.id}
+                  content={specialisation.content}
+                  itemType="specialisations"
                   onUpdate={handleUpdateElement}
                   onDelete={handleDeleteElement}
                   editMode={editMode}
@@ -132,21 +137,25 @@ export default function CriticalChanges({
               <Button
                 variant="outline"
                 className="w-full mt-2"
-                onClick={() => handleAddElement("lowControlHighImpact")}
+                onClick={() => handleAddElement("specialisations")}
               >
                 Ajouter
               </Button>
             )}
           </div>
 
+          {/* Fragmentation */}
           <div className="min-h-60 col-span-3 p-4 flex flex-col justify-between transition-all hover:bg-gray-50">
+            <h3 className="font-semibold py-2 text-sm uppercase text-gray-800 border-b border-gray-200 mb-2">
+              Fragmentation
+            </h3>
             <ul className="space-y-2 flex-grow">
-              {toolData?.highControlHighImpact.map((element) => (
+              {toolData?.fragmentations.map((fragmentation) => (
                 <Item
-                  key={element.id}
-                  id={element.id}
-                  content={element.content}
-                  itemType="highControlHighImpact"
+                  key={fragmentation.id}
+                  id={fragmentation.id}
+                  content={fragmentation.content}
+                  itemType="fragmentations"
                   onUpdate={handleUpdateElement}
                   onDelete={handleDeleteElement}
                   editMode={editMode}
@@ -157,25 +166,30 @@ export default function CriticalChanges({
               <Button
                 variant="outline"
                 className="w-full mt-2"
-                onClick={() => handleAddElement("highControlHighImpact")}
+                onClick={() => handleAddElement("fragmentations")}
               >
                 Ajouter
               </Button>
             )}
           </div>
 
+          {/* En-tête gauche - Pas de différenciation */}
           <div className="bg-gray-50 flex items-center justify-center p-4 font-semibold border-r border-gray-200">
-            Faible degré de criticité
+            👎 Pas de différenciation
           </div>
 
+          {/* Volume */}
           <div className="min-h-60 col-span-3 p-4 flex flex-col justify-between transition-all hover:bg-gray-50">
+            <h3 className="font-semibold py-2 text-sm uppercase text-gray-800 border-b border-gray-200 mb-2">
+              Volume
+            </h3>
             <ul className="space-y-2 flex-grow">
-              {toolData?.lowControlLowImpact.map((element) => (
+              {toolData?.volumes.map((volume) => (
                 <Item
-                  key={element.id}
-                  id={element.id}
-                  content={element.content}
-                  itemType="lowControlLowImpact"
+                  key={volume.id}
+                  id={volume.id}
+                  content={volume.content}
+                  itemType="volumes"
                   onUpdate={handleUpdateElement}
                   onDelete={handleDeleteElement}
                   editMode={editMode}
@@ -186,7 +200,7 @@ export default function CriticalChanges({
               <Button
                 variant="outline"
                 className="w-full mt-2"
-                onClick={() => handleAddElement("lowControlLowImpact")}
+                onClick={() => handleAddElement("volumes")}
               >
                 Ajouter
               </Button>
@@ -195,13 +209,16 @@ export default function CriticalChanges({
 
           {/* Impasse */}
           <div className="min-h-60 col-span-3 p-4 flex flex-col justify-between transition-all hover:bg-gray-50">
+            <h3 className="font-semibold py-2 text-sm uppercase text-gray-800 border-b border-gray-200 mb-2">
+              Impasse
+            </h3>
             <ul className="space-y-2 flex-grow">
-              {toolData?.highControlLowImpact.map((element) => (
+              {toolData?.stalemates.map((stalemate) => (
                 <Item
-                  key={element.id}
-                  id={element.id}
-                  content={element.content}
-                  itemType="highControlLowImpact"
+                  key={stalemate.id}
+                  id={stalemate.id}
+                  content={stalemate.content}
+                  itemType="stalemates"
                   onUpdate={handleUpdateElement}
                   onDelete={handleDeleteElement}
                   editMode={editMode}
@@ -212,7 +229,7 @@ export default function CriticalChanges({
               <Button
                 variant="outline"
                 className="w-full mt-2"
-                onClick={() => handleAddElement("highControlLowImpact")}
+                onClick={() => handleAddElement("stalemates")}
               >
                 Ajouter
               </Button>

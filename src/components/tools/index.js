@@ -1,12 +1,13 @@
 import TextEditor from "./textTools/TextEditor";
 import Picture from "./textTools/Picture";
 
-import Swot from "./analysisTools/Swot";
-import IntentionCapacity from "./analysisTools/IntentionCapacity";
-import Bcg2 from "./analysisTools/Bcg2";
-import CriticalChanges from "./analysisTools/CriticalChanges";
-import Pestel from "./analysisTools/Pestel";
-import ChangesIntensity from "./analysisTools/ChangesIntensity";
+import Swot from "./analysisTools/marketing/Swot";
+import IntentionCapacity from "./analysisTools/competitiveIntelligence/IntentionCapacity";
+import Bcg2 from "./analysisTools/marketing/Bcg2";
+import CriticalChanges from "./analysisTools/forecast/CriticalChanges";
+import Pestel from "./analysisTools/marketing/Pestel";
+import ChangesIntensity from "./analysisTools/forecast/ChangesIntensity";
+import KeywordsCensus from "./analysisTools/monitoring/KeywordsCensus";
 
 import MindMap from "./datavizTools/Mindmap";
 import BarChart from "./datavizTools/BarChart";
@@ -22,6 +23,7 @@ export const TOOLS_REGISTRY = {
   barChart: BarChart,
   pestel: Pestel,
   changesIntensity: ChangesIntensity,
+  keywordsCensus: KeywordsCensus,
 };
 
 export const getToolComponent = (type) => {

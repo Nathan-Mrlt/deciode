@@ -1,9 +1,9 @@
 import * as React from "react";
 
 import { Button } from "@/components/ui/button";
-import { Item } from "../Item";
-import { Title } from "../Title";
-import { EditBar } from "../EditBar";
+import { Item } from "@/components/tools/Item";
+import { Title } from "@/components/tools/Title";
+import { EditBar } from "@/components/tools/EditBar";
 
 import {
   getDeliverableItem,

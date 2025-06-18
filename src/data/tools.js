@@ -5,6 +5,7 @@ import {
   Type,
   Target,
   Share2,
+  Rss,
 } from "lucide-react";
 
 export const tools = {
@@ -43,6 +44,17 @@ export const tools = {
           label: "Matrice d'analyse des intentions et des capacités",
           itemType: "intentionCapacity",
           desc: "La matrice d'analyse des intentions et des capacités est un outil stratégique qui évalue les concurrents en croisant leurs intentions déclarées ou supposées avec leurs capacités réelles à les mettre en œuvre. Elle permet d'anticiper les mouvements concurrentiels et d'identifier les menaces prioritaires en distinguant les concurrents qui ont à la fois la volonté et les moyens d'agir de ceux qui ne représentent qu'une menace théorique.",
+        },
+      ],
+    },
+    {
+      name: "Veille",
+      icon: Rss,
+      items: [
+        {
+          label: "Recensement des mots-clés",
+          itemType: "keywordsCensus",
+          desc: "Un outil pour lister l'ensemble de vos mots-clés par thématique pour préparer votre veille",
         },
       ],
     },
