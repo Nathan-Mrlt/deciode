@@ -100,7 +100,6 @@ router.patch(
     ],
     "params"
   ),
-  validateFields([{ name: "data", type: "object" }]),
   deliverableItemController.updateItem
 );
 
