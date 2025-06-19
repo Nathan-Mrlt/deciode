@@ -145,5 +145,10 @@
     "itemType": "keywordsCensus",
     "title": "Recensement des mots-clés",
     "initialValue": []
+  },
+  {
+    "itemType": "roadmap",
+    "title": "Feuille de route",
+    "initialValue": []
   }
 ]
