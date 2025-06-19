@@ -9,6 +9,8 @@ import Pestel from "./analysisTools/marketing/Pestel";
 import ChangesIntensity from "./analysisTools/forecast/ChangesIntensity";
 import KeywordsCensus from "./analysisTools/monitoring/KeywordsCensus";
 
+import Roadmap from "./planningTools/Roadmap";
+
 import MindMap from "./datavizTools/Mindmap";
 import BarChart from "./datavizTools/BarChart";
 
@@ -24,6 +26,7 @@ export const TOOLS_REGISTRY = {
   pestel: Pestel,
   changesIntensity: ChangesIntensity,
   keywordsCensus: KeywordsCensus,
+  roadmap: Roadmap,
 };
 
 export const getToolComponent = (type) => {

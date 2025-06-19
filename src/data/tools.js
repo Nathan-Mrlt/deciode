@@ -6,6 +6,7 @@ import {
   Target,
   Share2,
   Rss,
+  Calendar,
 } from "lucide-react";
 
 export const tools = {
@@ -121,6 +122,17 @@ export const tools = {
           label: "Graphique en barres",
           itemType: "barChart",
           desc: "Un graphique idéal pour comparer des valeurs entre des acteurs.",
+        },
+      ],
+    },
+    {
+      name: "Planification",
+      icon: Calendar,
+      items: [
+        {
+          label: "Feuille de route",
+          itemType: "roadmap",
+          desc: "Une frise chronologique pour indiquer les actions à venir, en cours et effectuées.",
         },
       ],
     },

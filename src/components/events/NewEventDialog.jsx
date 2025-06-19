@@ -27,7 +27,7 @@ import { Button } from "@/components/ui/button";
 import { SquarePlus } from "lucide-react";
 
 export function NewEventDialog({ onSave }) {
-  const [open, setOpen] = React.useState(false);
+  const [isOpen, setIsOpen] = React.useState(false);
 
   const [title, setTitle] = React.useState("");
   const [description, setDescription] = React.useState("");
@@ -36,11 +36,20 @@ export function NewEventDialog({ onSave }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     onSave({ title, description, interest });
-    setOpen(false);
+    setIsOpen(false);
+  };
+
+  const handleOpenChange = (open) => {
+    if (!open) {
+      setTitle("");
+      setDescription("");
+      setInterest("normal");
+    }
+    setIsOpen(open);
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
         <Button variant="outline">
           <SquarePlus />
@@ -100,7 +109,7 @@ export function NewEventDialog({ onSave }) {
               <Button
                 type="button"
                 variant="outline"
-                onClick={() => setOpen(false)}
+                onClick={() => handleOpenChange(false)}
               >
                 Annuler
               </Button>
