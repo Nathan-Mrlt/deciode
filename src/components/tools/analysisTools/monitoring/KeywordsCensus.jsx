@@ -106,6 +106,7 @@ export function EditableBadge({
   variant = "default",
   className,
   placeholder = "Cliquez pour éditer...",
+  isUpdated,
 }) {
   const [isEditing, setIsEditing] = React.useState(false);
   const [value, setValue] = React.useState(text);
@@ -118,6 +119,10 @@ export function EditableBadge({
       inputRef.current.select();
     }
   }, [isEditing]);
+
+  React.useEffect(() => {
+    if (!isUpdated) setIsEditing(true);
+  }, [isUpdated]);
 
   // Fonction pour calculer la largeur exacte du texte
   const getTextWidth = (text) => {
@@ -168,7 +173,7 @@ export function EditableBadge({
       />
       <Badge
         variant={variant}
-        className={cn("cursor-text", className)}
+        className={cn("cursor-text bg-[#4f4747]", className)}
         onClick={!isEditing ? handleEdit : undefined}
       >
         {isEditing ? (
@@ -191,7 +196,7 @@ export function EditableBadge({
         <Button
           variant={"ghost"}
           size="icon"
-          className={"size-4"}
+          className={"size-4 hover:text-[#4f4747]"}
           onClick={(e) => {
             e.stopPropagation();
             onDelete();
@@ -227,9 +232,7 @@ export default function KeywordsCensus({
     });
   }, []);
 
-  console.log(toolData);
   const handleAddCategory = () => {
-    console.log("handleAddCategory");
     const toolDataCopy = [...toolData];
     const name = "Nouvelle catégorie";
     const id = generateId();
@@ -239,7 +242,6 @@ export default function KeywordsCensus({
   };
 
   const handleRenameCategory = (categoryId, name) => {
-    console.log("handleRenameCategory");
     const toolDataCopy = [...toolData];
 
     const categoryIndex = toolDataCopy.findIndex(
@@ -252,12 +254,10 @@ export default function KeywordsCensus({
   };
 
   const handleDeleteCategory = (categoryId) => {
-    console.log("handleDeleteCategory");
     setToolData(toolData.filter((category) => category.id !== categoryId));
   };
 
   const handleAddElement = (categoryId) => {
-    console.log("handleAddElement");
     const toolDataCopy = [...toolData];
     const newElementId = generateId();
 
@@ -267,12 +267,12 @@ export default function KeywordsCensus({
     toolDataCopy[categoryIndex].elements.push({
       id: newElementId,
       content: "nouveau mot-clé",
+      isUpdated: false,
     });
     setToolData(toolDataCopy);
   };
 
   const handleUpdateElement = (categoryId, elementId, newContent) => {
-    console.log("handleUpdateElement");
     const toolDataCopy = [...toolData];
 
     const categoryIndex = toolDataCopy.findIndex(
@@ -284,12 +284,12 @@ export default function KeywordsCensus({
     );
 
     toolDataCopy[categoryIndex].elements[elementIndex].content = newContent;
+    toolDataCopy[categoryIndex].elements[elementIndex].isUpdated = true;
 
     setToolData(toolDataCopy);
   };
 
   const handleDeleteElement = (categoryId, elementId) => {
-    console.log("handleUpdateElement");
     const toolDataCopy = [...toolData];
 
     const categoryIndex = toolDataCopy.findIndex(
@@ -302,14 +302,12 @@ export default function KeywordsCensus({
   };
 
   const handleRenameDeliverableItem = (newTitle) => {
-    console.log("handleRenameDeliverableItem");
     renameDeliverableItem(deliverableId, id, newTitle).then(() =>
       setToolTitle(newTitle)
     );
   };
 
   const save = async () => {
-    console.log("save");
     await updateDeliverableItem(deliverableId, id, toolData);
   };
 
@@ -378,13 +376,16 @@ export default function KeywordsCensus({
                         text={element.content}
                         elementId={element.id}
                         categoryId={category.id}
+                        isUpdated={element.isUpdated}
                         onDelete={() =>
                           handleDeleteElement(category.id, element.id)
                         }
                         onSave={handleUpdateElement}
                       />
                     ) : (
-                      <Badge key={element.id}>{element.content}</Badge>
+                      <Badge key={element.id} className="bg-[#4f4747]">
+                        {element.content}
+                      </Badge>
                     )
                   )}
                 </div>
