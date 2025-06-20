@@ -77,7 +77,7 @@ function NewItemDialog({ onSave }) {
 
   const handleSave = () => {
     onSave({ date, title, description, status });
-    setIsOpen(false);
+    handleOpenChange(false);
   };
 
   const handleOpenChange = (open) => {
