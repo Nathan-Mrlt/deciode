@@ -192,7 +192,6 @@ export default function TextEditor({
       Subscript,
 
       Selection,
-      TrailingNode,
       Link.configure({ openOnClick: false }),
     ],
     onUpdate: ({ editor }) => {
