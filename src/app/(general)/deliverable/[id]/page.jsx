@@ -17,8 +17,8 @@ export default function DeliverablePage() {
   const { id } = useParams();
   const [tabs, onTabsChange] = useTabs("deliverable");
 
-  const { deliverableName, deliverableItems } = useDeliverable(id, tabs);
-  const [events] = useEvents(id, tabs);
+  const { deliverableName, deliverableItems } = useDeliverable(id);
+  const [events] = useEvents(id);
 
   return (
     <main className="flex-1 overflow-y-auto bg-neutral-50 p-4">

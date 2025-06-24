@@ -12,18 +12,17 @@ import {
   deleteDeliverableItem,
 } from "@/services";
 
-export function useDeliverable(deliverableId, tabs) {
+export function useDeliverable(deliverableId) {
   const [deliverableName, setDeliverableName] = React.useState("");
   const [deliverableItems, setDeliverableItems] = React.useState([]);
 
   React.useEffect(() => {
-    tabs === "deliverable" &&
-      getDeliverable(deliverableId).then((deliverable) => {
-        const { name, deliverableItems } = deliverable;
-        setDeliverableName(name);
-        setDeliverableItems(deliverableItems);
-      });
-  }, [tabs]);
+    getDeliverable(deliverableId).then((deliverable) => {
+      const { name, deliverableItems } = deliverable;
+      setDeliverableName(name);
+      setDeliverableItems(deliverableItems);
+    });
+  }, []);
 
   // Deliverable
   const onRenameDeliverable = (newName) => {

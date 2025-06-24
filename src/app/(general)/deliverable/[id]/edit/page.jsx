@@ -33,12 +33,9 @@ export default function EditDeliverablePage() {
     onMoveUpItem,
     onMoveDownItem,
     onDeleteItem,
-  } = useDeliverable(id, tabs);
+  } = useDeliverable(id);
 
-  const [events, { onAddEvent, onChangeEvent, onDeleteEvent }] = useEvents(
-    id,
-    tabs
-  );
+  const [events, { onAddEvent, onChangeEvent, onDeleteEvent }] = useEvents(id);
 
   return (
     <main className="flex-1 overflow-y-auto bg-neutral-50 p-4">
