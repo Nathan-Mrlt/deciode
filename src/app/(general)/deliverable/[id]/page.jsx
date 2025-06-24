@@ -1,34 +1,24 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
 import { SquarePen } from "lucide-react";
 import Link from "next/link";
 
-import { getDeliverable, getEvents } from "@/services";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ToolRenderer from "@/components/tools/ToolRenderer";
-import EventsTimeline from "@/components/events/EventsTimeline";
+import EventsTimeline from "@/app/(general)/deliverable/[id]/components/EventsTimeline";
 
 import { useTabs } from "@/hooks/useTabs";
+import { useDeliverable } from "./useDeliverable";
+import { useEvents } from "./useEvents";
 
 export default function DeliverablePage() {
   const { id } = useParams();
-  const [deliverableName, setDeliverableName] = useState("");
-  const [deliverableItems, setDeliverableItems] = useState([]);
   const [tabs, onTabsChange] = useTabs("deliverable");
-  const [events, setEvents] = useState([]);
 
-  useEffect(() => {
-    tabs === "deliverable"
-      ? getDeliverable(id).then((deliverable) => {
-          const { name, deliverableItems } = deliverable;
-          setDeliverableName(name);
-          setDeliverableItems(deliverableItems);
-        })
-      : getEvents(id).then((eventsCollected) => setEvents(eventsCollected));
-  }, [tabs]);
+  const { deliverableName, deliverableItems } = useDeliverable(id, tabs);
+  const [events] = useEvents(id, tabs);
 
   return (
     <main className="flex-1 overflow-y-auto bg-neutral-50 p-4">

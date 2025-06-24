@@ -8,25 +8,23 @@ import {
   TimelineSeparator,
   TimelineTitle,
 } from "@/components/ui/timeline";
-
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-
 import { Badge } from "@/components/ui/badge";
-
 import { Button } from "@/components/ui/button";
+import { EventEditionDialog } from "@/app/(general)/deliverable/[id]/edit/components/EventEditionDialog";
 
 import { Siren, TriangleAlert, Ellipsis } from "lucide-react";
 
 import { formatDate } from "@/utils";
 
-import { EventEditionDialog } from "@/components/events/EventEditionDialog";
+import { useEvents } from "../useEvents";
 
 import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
-} from "../ui/dropdown-menu";
+} from "@/components/ui/dropdown-menu";
 
 export default function EventsTimeline({
   events,

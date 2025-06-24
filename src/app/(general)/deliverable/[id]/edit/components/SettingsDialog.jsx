@@ -5,22 +5,19 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-  DialogClose,
 } from "@/components/ui/dialog";
 
 import { AlertCircleIcon, ImageUpIcon, XIcon, Settings } from "lucide-react";
 
 import { useFileUpload } from "@/hooks/use-file-upload";
+import { useThumbnail } from "../useThumbnail";
 
-export function SettingsDialog({
-  thumbnail,
-  onDeleteThumbnail,
-  onUpdateThumbnail,
-}) {
+export function SettingsDialog({ deliverableId }) {
+  const [thumbnail, { onChangeThumbnail, onDeleteThumbnail }] =
+    useThumbnail(deliverableId);
   const maxSizeMB = 5;
   const maxSize = maxSizeMB * 1024 * 1024; // 5MB default
 
@@ -49,7 +46,7 @@ export function SettingsDialog({
       const formData = new FormData();
       formData.append("thumbnail", file);
 
-      onUpdateThumbnail(formData);
+      onChangeThumbnail(formData);
     }
   }, [files]);
 

@@ -36,6 +36,26 @@ export const getDeliverable = async (deliverableId) => {
   return json.data;
 };
 
+export const getDeliverableThumbnail = async (deliverableId) => {
+  const { token } = store.getState().user.value;
+
+  const res = await fetch(
+    `${API_BASE_URL}/deliverables/${deliverableId}/thumbnail`,
+    {
+      method: "GET",
+      credentials: "include",
+      headers: { authorization: token },
+    }
+  );
+  const json = await res.json();
+
+  if (!json.success) {
+    throw new Error(json.error || "unknown error");
+  }
+
+  return json.data;
+};
+
 export const createDeliverable = async (name, template) => {
   const { token } = store.getState().user.value;
 
