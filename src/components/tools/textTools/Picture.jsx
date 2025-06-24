@@ -204,9 +204,9 @@ export default function Picture({
   };
 
   const handleUpdatePicture = (formData) => {
-    updatePicture(deliverableId, id, formData).then((picture) =>
-      setToolData({ ...toolData, picture })
-    );
+    updatePicture(deliverableId, id, formData).then((picture) => {
+      setToolData({ ...toolData, picture });
+    });
   };
 
   const handleUpdateTitleDisplayed = () => {
@@ -253,10 +253,10 @@ export default function Picture({
         {toolData?.isTitleDisplayed && titleSection}
         {toolData?.picture ? (
           <Image
-            src={toolData.url}
-            width={toolData.width}
-            height={toolData.height}
-            alt="image d'illustration"
+            src={toolData.picture.url}
+            width={toolData.picture.width}
+            height={toolData.picture.height}
+            alt={toolData.picture.id}
             className="w-full h-auto object-cover"
           />
         ) : (
