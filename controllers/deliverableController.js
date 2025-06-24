@@ -44,6 +44,30 @@ exports.get = async (req, res) => {
   }
 };
 
+exports.getThumbnail = async (req, res) => {
+  try {
+    const { userId } = req.user;
+    const { deliverableId } = req.params;
+
+    const data = await deliverableService.findDeliverable(
+      deliverableId,
+      userId
+    );
+
+    const { thumbnail } = data;
+
+    res.json({ success: true, data: thumbnail || null });
+  } catch (error) {
+    console.error(error);
+
+    error.code
+      ? res.status(error.code).json({ success: false, error: error.message })
+      : res
+          .status(500)
+          .json({ success: false, error: "internal servor error" });
+  }
+};
+
 exports.create = async (req, res) => {
   try {
     const { userId } = req.user;

@@ -18,6 +18,12 @@ router.get(
   deliverableController.get
 );
 
+router.get(
+  "/:deliverableId/thumbnail",
+  validateFields([{ name: "deliverableId", type: "string" }], "params"),
+  deliverableController.getThumbnail
+);
+
 // Créer un livrable
 router.post(
   "/",
