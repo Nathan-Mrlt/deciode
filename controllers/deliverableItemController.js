@@ -195,7 +195,8 @@ exports.updatePicture = async (req, res) => {
 
     // 4. sauvegarder la photo
     deliverableItem.data.picture = picture;
-    await deliverableItem.save();
+    deliverableItem.markModified("data");
+    const saveResult = await deliverableItem.save();
 
     res.json({ success: true, data: picture });
   } catch (error) {
