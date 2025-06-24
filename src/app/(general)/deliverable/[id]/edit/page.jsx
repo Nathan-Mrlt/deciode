@@ -5,11 +5,11 @@ import { useEffect, useState } from "react";
 
 import { Trash2, Eye, SquarePlus } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import { DeliverableName } from "./components/Title";
+import { NewToolDialog } from "./components/NewToolDialog";
+import { Button } from "@/components/ui/button";
 import ToolRenderer from "@/components/tools/ToolRenderer";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { NewToolDialog } from "./components/NewToolDialog";
 
 import {
   getDeliverable,
@@ -27,6 +27,7 @@ import {
 } from "@/services";
 
 import { useAutoSave } from "@/hooks/useAutoSave";
+import { useTabs } from "@/hooks/useTabs";
 
 import EventsTimeline from "@/components/events/EventsTimeline";
 import { NewEventDialog } from "@/components/events/NewEventDialog";
@@ -40,11 +41,11 @@ export default function EditDeliverablePage() {
   const [deliverableItems, setDeliverableItems] = useState([]);
   const [deliverableThumbnail, setDeliverableThumbnail] = useState(null);
   const [dataLoaded, setDataLoaded] = useState(false);
-  const [tabsValue, setTabsValue] = useState("deliverable");
+  const [tabs, onTabsChange] = useTabs("deliverable");
   const [events, setEvents] = useState([]);
 
   useEffect(() => {
-    tabsValue === "deliverable"
+    tabs === "deliverable"
       ? getDeliverable(id).then((deliverable) => {
           const { name, deliverableItems, thumbnail } = deliverable;
           setDeliverableName(name);
@@ -53,7 +54,7 @@ export default function EditDeliverablePage() {
           setDataLoaded(true);
         })
       : getEvents(id).then((eventsCollected) => setEvents(eventsCollected));
-  }, [tabsValue]);
+  }, [tabs]);
 
   const handleRenameDeliverable = (newName) => {
     renameDeliverable(id, newName).then((data) => {
@@ -157,14 +158,14 @@ export default function EditDeliverablePage() {
   return (
     <main className="flex-1 overflow-y-auto bg-neutral-50 p-4">
       <div className="w-full md:w-9/10 lg:w-2/3 max-w-4xl rounded-sm m-auto mb-4 flex flex-row justify-between items-center">
-        <Tabs value={tabsValue} onValueChange={(value) => setTabsValue(value)}>
+        <Tabs value={tabs} onValueChange={onTabsChange}>
           <TabsList>
             <TabsTrigger value="deliverable">Livrable</TabsTrigger>
             <TabsTrigger value="events">Évènements</TabsTrigger>
           </TabsList>
         </Tabs>
         <div className="flex gap-2">
-          {tabsValue === "deliverable" ? (
+          {tabs === "deliverable" ? (
             <>
               <NewToolDialog onValidate={handleAddItem} />
               <Button
@@ -198,7 +199,7 @@ export default function EditDeliverablePage() {
           onRename={handleRenameDeliverable}
         />
         <div className="w-full">
-          {tabsValue === "deliverable" &&
+          {tabs === "deliverable" &&
             deliverableItems.map((deliverableItem, i) => (
               <ToolRenderer
                 key={deliverableItem._id}
@@ -212,7 +213,7 @@ export default function EditDeliverablePage() {
                 isLast={i === deliverableItems.length - 1}
               />
             ))}
-          {tabsValue === "events" && (
+          {tabs === "events" && (
             <EventsTimeline
               events={events}
               editMode

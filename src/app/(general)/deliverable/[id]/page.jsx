@@ -7,31 +7,33 @@ import Link from "next/link";
 
 import { getDeliverable, getEvents } from "@/services";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ToolRenderer from "@/components/tools/ToolRenderer";
 import EventsTimeline from "@/components/events/EventsTimeline";
+
+import { useTabs } from "@/hooks/useTabs";
 
 export default function DeliverablePage() {
   const { id } = useParams();
   const [deliverableName, setDeliverableName] = useState("");
   const [deliverableItems, setDeliverableItems] = useState([]);
-  const [tabsValue, setTabsValue] = useState("deliverable");
+  const [tabs, onTabsChange] = useTabs("deliverable");
   const [events, setEvents] = useState([]);
 
   useEffect(() => {
-    tabsValue === "deliverable"
+    tabs === "deliverable"
       ? getDeliverable(id).then((deliverable) => {
           const { name, deliverableItems } = deliverable;
           setDeliverableName(name);
           setDeliverableItems(deliverableItems);
         })
       : getEvents(id).then((eventsCollected) => setEvents(eventsCollected));
-  }, [tabsValue]);
+  }, [tabs]);
 
   return (
     <main className="flex-1 overflow-y-auto bg-neutral-50 p-4">
       <div className="w-full max-w-4xl md:w-9/10 lg:w-2/3 rounded-sm m-auto mb-4 flex flex-row justify-between items-center">
-        <Tabs value={tabsValue} onValueChange={(value) => setTabsValue(value)}>
+        <Tabs value={tabs} onValueChange={onTabsChange}>
           <TabsList>
             <TabsTrigger value="deliverable">Livrable</TabsTrigger>
             <TabsTrigger value="events">Évènements</TabsTrigger>
@@ -48,7 +50,7 @@ export default function DeliverablePage() {
           {deliverableName}
         </h1>
         <div className="w-full">
-          {tabsValue === "deliverable" &&
+          {tabs === "deliverable" &&
             deliverableItems.map((deliverableItem) => (
               <ToolRenderer
                 key={deliverableItem._id}
@@ -58,7 +60,7 @@ export default function DeliverablePage() {
                 editMode={false}
               />
             ))}
-          {tabsValue === "events" && <EventsTimeline events={events} />}
+          {tabs === "events" && <EventsTimeline events={events} />}
         </div>
       </div>
     </main>
