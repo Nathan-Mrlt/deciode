@@ -1,5 +1,7 @@
-const deliverableRepository = require("./deliverableReposity");
+const DeliverableRepository = require("./deliverableRepository");
+const CloudinaryRepository = require("./cloudinaryRepository");
 
 module.exports = {
-  deliverableRepository,
+  DeliverableRepository,
+  CloudinaryRepository,
 };

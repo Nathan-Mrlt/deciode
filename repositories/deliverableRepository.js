@@ -26,6 +26,14 @@ class DeliverableRepository {
     );
   }
 
+  async updateThumbnail(deliverableId, createdBy, thumbnail) {
+    return await Deliverable.findOneAndUpdate(
+      { _id: deliverableId, createdBy },
+      { thumbnail },
+      { new: true }
+    );
+  }
+
   async rename(deliverableId, createdBy, newName) {
     return await Deliverable.findOneAndUpdate(
       {
@@ -33,6 +41,14 @@ class DeliverableRepository {
         createdBy,
       },
       { name: newName },
+      { new: true }
+    );
+  }
+
+  async deleteThumbnail(deliverableId, createdBy) {
+    return await Deliverable.findOneAndUpdate(
+      { _id: deliverableId, createdBy },
+      { $unset: { thumbnail: "" } },
       { new: true }
     );
   }

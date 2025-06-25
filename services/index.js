@@ -1,5 +1,5 @@
-const deliverableService = require("./deliverableService");
+const DeliverableService = require("./deliverableService");
 
 module.exports = {
-  deliverableService,
+  DeliverableService,
 };
