@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { X, SquareChevronRight } from "lucide-react";
+import { useItem } from "@/hooks/useItem";
 
 export function Item({
   id,
@@ -11,8 +12,8 @@ export function Item({
   onDelete,
   editMode = true,
 }) {
-  const [editable, setEditable] = useState(false);
-  const [inputContent, setInputContent] = useState(content);
+  const { item, editable, onChangeItem, toggleEditable, onCancel, onValidate } =
+    useItem(id, content, itemType, { onUpdateItem: onUpdate });
 
   // 1. Référence vers l'input
   const inputRef = useRef(null);
@@ -27,12 +28,10 @@ export function Item({
   const handleKeyDown = (e) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
-      onUpdate(itemType, id, inputContent);
-      setEditable(false);
+      onValidate();
     }
     if (e.key === "Escape") {
-      setInputContent(content); // Annule les changements
-      setEditable(false);
+      onCancel();
     }
   };
 
@@ -41,13 +40,12 @@ export function Item({
     <>
       <Textarea
         ref={inputRef}
-        value={inputContent}
+        value={item}
         className="resize-none min-h-[2.5rem] h-auto overflow-hidden py-1 px-2 text-sm focus-visible:ring-1 focus-visible:ring-offset-0"
-        onChange={(e) => setInputContent(e.target.value)}
+        onChange={(e) => onChangeItem(e.target.value)}
         onKeyDown={handleKeyDown}
         onBlur={() => {
-          onUpdate(itemType, id, inputContent);
-          setEditable(false);
+          onValidate();
         }}
       />
     </>
@@ -98,7 +96,7 @@ export function Item({
         editable ? "bg-gray-50" : ""
       } ${editMode ? "cursor-pointer" : ""}`}
       onClick={() => {
-        if (!editable && editMode) setEditable(true);
+        if (!editable && editMode) toggleEditable();
       }}
     >
       <SquareChevronRight
