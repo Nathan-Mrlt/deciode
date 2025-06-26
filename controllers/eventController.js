@@ -1,5 +1,3 @@
-const mongoose = require("mongoose");
-const { Deliverable, Event } = require("../models");
 const { EventService } = require("../services");
 
 exports.getAll = async (req, res) => {

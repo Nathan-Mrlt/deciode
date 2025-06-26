@@ -1,6 +1,4 @@
-const { Deliverable, DeliverableItem } = require("../models");
 const { DeliverableService } = require("../services");
-const cloudinary = require("cloudinary").v2;
 
 exports.getAll = async (req, res) => {
   try {

@@ -109,6 +109,7 @@ router.patch(
   deliverableItemController.updateItem
 );
 
+// Changer l'affichage du titre d'un item
 router.patch(
   "/:deliverableId/deliverableItems/:deliverableItemId/isTitleDisplayed",
   validateFields(
@@ -118,7 +119,7 @@ router.patch(
     ],
     "params"
   ),
-  deliverableItemController.updateIsTitleDisplayed
+  deliverableItemController.toggleTitleDisplay
 );
 
 // Uploader une image dans un item picture
