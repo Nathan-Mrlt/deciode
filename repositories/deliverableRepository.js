@@ -2,8 +2,8 @@ const { Deliverable, DeliverableItem } = require("../models");
 
 class DeliverableRepository {
   async create(deliverableData) {
-    const deliverable = new Deliverable(deliverableData);
-    return await deliverable.save();
+    const newDeliverable = new Deliverable(deliverableData);
+    return await newDeliverable.save();
   }
 
   async findOne(deliverableId, createdBy) {

@@ -1,30 +1,23 @@
 const mongoose = require("mongoose");
 const { Deliverable, Event } = require("../models");
+const { EventService } = require("../services");
 
 exports.getAll = async (req, res) => {
   try {
     const { userId } = req.user;
     const { deliverableId } = req.params;
 
-    if (!mongoose.Types.ObjectId.isValid(deliverableId)) {
-      return res.status(400).json({
-        success: false,
-        error: `deliverableId ${deliverableId} is not a valid id`,
-      });
-    }
-
-    const events = await Event.find({
-      deliverable: deliverableId,
-      createdBy: userId,
-    })
-      .populate({ path: "createdBy", select: ["firstname", "lastname"] })
-      .select("-deliverable -updatedAt")
-      .sort({ createdAt: -1 });
+    const events = await EventService.findEvents(deliverableId, userId);
 
     res.json({ success: true, data: events });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ success: false, error: "internal servor error" });
+
+    error.code
+      ? res.status(error.code).json({ success: false, error: error.message })
+      : res
+          .status(500)
+          .json({ success: false, error: "internal servor error" });
   }
 };
 
@@ -33,35 +26,17 @@ exports.get = async (req, res) => {
     const { userId } = req.user;
     const { deliverableId, eventId } = req.params;
 
-    if (!mongoose.Types.ObjectId.isValid(deliverableId)) {
-      return res.status(400).json({
-        success: false,
-        error: `deliverableId ${deliverableId} is not a valid id`,
-      });
-    }
-
-    if (!mongoose.Types.ObjectId.isValid(eventId)) {
-      return res.status(400).json({
-        success: false,
-        error: `eventId ${eventId} is not a valid id`,
-      });
-    }
-
-    const event = await Event.findOne({
-      deliverable: deliverableId,
-      createdBy: userId,
-      _id: eventId,
-    })
-      .populate({ path: "createdBy", select: ["firstname", "lastname"] })
-      .select("-deliverable -updatedAt");
-
-    if (!event)
-      res.status(404).json({ success: false, error: "event not found" });
+    const event = await EventService.findEvent(eventId, deliverableId, userId);
 
     res.json({ success: true, data: event });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ success: false, error: "internal servor error" });
+
+    error.code
+      ? res.status(error.code).json({ success: false, error: error.message })
+      : res
+          .status(500)
+          .json({ success: false, error: "internal servor error" });
   }
 };
 
@@ -69,54 +44,23 @@ exports.add = async (req, res) => {
   try {
     const { userId } = req.user;
     const { deliverableId } = req.params;
-    const { title, description, interest } = req.body;
+    const eventData = req.body;
 
-    if (!mongoose.Types.ObjectId.isValid(deliverableId)) {
-      return res.status(400).json({
-        success: false,
-        error: `deliverableId ${deliverableId} is not a valid id`,
-      });
-    }
+    const event = await EventService.createEvent(
+      deliverableId,
+      userId,
+      eventData
+    );
 
-    if (!["normal", "important", "critical"].includes(interest)) {
-      return res.status(400).json({
-        success: false,
-        error: `interest ${interest} is not a valid value`,
-      });
-    }
-
-    const deliverable = await Deliverable.findOne({
-      _id: deliverableId,
-      createdBy: userId,
-    });
-
-    if (!deliverable) {
-      return res.status(404).json({
-        success: false,
-        error: "deliverable not found",
-      });
-    }
-
-    const newEvent = new Event({
-      title,
-      description,
-      interest,
-      createdBy: userId,
-      deliverable: deliverableId,
-    });
-
-    const event = await newEvent.save();
-
-    const { _id } = event;
-
-    const eventPopulated = await Event.findById(_id)
-      .populate({ path: "createdBy", select: ["firstname", "lastname"] })
-      .select("-deliverable -updatedAt");
-
-    res.status(201).json({ success: true, data: eventPopulated });
+    res.status(201).json({ success: true, data: event });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ success: false, error: "internal servor error" });
+
+    error.code
+      ? res.status(error.code).json({ success: false, error: error.message })
+      : res
+          .status(500)
+          .json({ success: false, error: "internal servor error" });
   }
 };
 
