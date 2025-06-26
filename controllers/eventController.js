@@ -68,47 +68,19 @@ exports.update = async (req, res) => {
   try {
     const { userId } = req.user;
     const { deliverableId, eventId } = req.params;
-    const { title, description, interest } = req.body;
+    const eventData = req.body;
 
-    if (!mongoose.Types.ObjectId.isValid(deliverableId)) {
-      return res.status(400).json({
-        success: false,
-        error: `deliverableId ${deliverableId} is not a valid id`,
-      });
-    }
-
-    if (!mongoose.Types.ObjectId.isValid(eventId)) {
-      return res.status(400).json({
-        success: false,
-        error: `eventId ${eventId} is not a valid id`,
-      });
-    }
-
-    if (!["normal", "important", "critical"].includes(interest)) {
-      return res.status(400).json({
-        success: false,
-        error: `interest ${interest} is not a valid value`,
-      });
-    }
-
-    const eventUpdated = await Event.findOneAndUpdate(
-      {
-        createdBy: userId,
-        _id: eventId,
-        deliverable: deliverableId,
-      },
-      { title, description, interest },
-      { new: true }
-    );
-
-    if (!eventUpdated) {
-      return res.status(404).json({ success: false, error: "event not found" });
-    }
+    await EventService.updateEvent(eventId, deliverableId, userId, eventData);
 
     res.json({ success: true });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ success: false, error: "internal servor error" });
+
+    error.code
+      ? res.status(error.code).json({ success: false, error: error.message })
+      : res
+          .status(500)
+          .json({ success: false, error: "internal servor error" });
   }
 };
 
@@ -117,29 +89,7 @@ exports.delete = async (req, res) => {
     const { userId } = req.user;
     const { deliverableId, eventId } = req.params;
 
-    if (!mongoose.Types.ObjectId.isValid(deliverableId)) {
-      return res.status(400).json({
-        success: false,
-        error: `deliverableId ${deliverableId} is not a valid id`,
-      });
-    }
-
-    if (!mongoose.Types.ObjectId.isValid(eventId)) {
-      return res.status(400).json({
-        success: false,
-        error: `eventId ${eventId} is not a valid id`,
-      });
-    }
-
-    const eventDeleted = await Event.findOneAndDelete({
-      _id: eventId,
-      createdBy: userId,
-      deliverable: deliverableId,
-    });
-
-    if (!eventDeleted) {
-      return res.status(404).json({ success: false, error: "event not found" });
-    }
+    await EventService.deleteEvent(eventId, deliverableId, userId);
 
     res.json({ success: true });
   } catch (error) {
