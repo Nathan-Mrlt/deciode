@@ -8,6 +8,7 @@ import CriticalChanges from "./analysisTools/forecast/CriticalChanges";
 import Pestel from "./analysisTools/marketing/Pestel";
 import ChangesIntensity from "./analysisTools/forecast/ChangesIntensity";
 import KeywordsCensus from "./analysisTools/monitoring/KeywordsCensus";
+import OpSecAudit from "./analysisTools/security/opSecAudit";
 
 import Roadmap from "./planningTools/Roadmap";
 
@@ -27,6 +28,7 @@ export const TOOLS_REGISTRY = {
   changesIntensity: ChangesIntensity,
   keywordsCensus: KeywordsCensus,
   roadmap: Roadmap,
+  opSecAudit: OpSecAudit,
 };
 
 export const getToolComponent = (type) => {

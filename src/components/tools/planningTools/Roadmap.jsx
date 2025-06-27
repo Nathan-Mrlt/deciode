@@ -421,7 +421,7 @@ export default function Roadmap({
                           <Ellipsis />
                         </Button>
                       </DropdownMenuTrigger>
-                      <DropdownMenuContent>
+                      <DropdownMenuContent align="end">
                         <ItemEditionDialog
                           itemData={item}
                           onSave={handleUpdateElement}

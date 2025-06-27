@@ -7,6 +7,7 @@ import {
   Share2,
   Rss,
   Calendar,
+  ShieldAlert,
 } from "lucide-react";
 
 export const tools = {
@@ -83,6 +84,17 @@ export const tools = {
           label: "Analyse de l'intensité des changements",
           itemType: "changesIntensity",
           desc: "Un outil pour distinguer les signaux faibles, les tendances émergentes et les tendances fortes",
+        },
+      ],
+    },
+    {
+      name: "Sécurité",
+      icon: ShieldAlert,
+      items: [
+        {
+          label: "Modèle des menaces et grille de criticité",
+          itemType: "opSecAudit",
+          desc: "Le modèle des menaces et la grille de criticité permettent de lister de d'évaluer les risques en matière de sûreté et de sécurité.",
         },
       ],
     },
