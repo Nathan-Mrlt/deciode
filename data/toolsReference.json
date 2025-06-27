@@ -150,5 +150,10 @@
     "itemType": "roadmap",
     "title": "Feuille de route",
     "initialValue": []
+  },
+  {
+    "itemType": "opSecAudit",
+    "title": "Audit OpSec",
+    "initialValue": []
   }
 ]
