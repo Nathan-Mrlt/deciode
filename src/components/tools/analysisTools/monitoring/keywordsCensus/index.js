@@ -41,7 +41,7 @@ export default function KeywordsCensus({
       setToolTitle(title);
       setDataLoaded(true);
     });
-  }, []);
+  }, [id, deliverableId]);
 
   const handleAddCategory = () => {
     const toolDataCopy = [...toolData];
