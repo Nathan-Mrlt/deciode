@@ -7,7 +7,7 @@ import Bcg2 from "./analysisTools/marketing/Bcg2";
 import CriticalChanges from "./analysisTools/forecast/CriticalChanges";
 import Pestel from "./analysisTools/marketing/Pestel";
 import ChangesIntensity from "./analysisTools/forecast/ChangesIntensity";
-import KeywordsCensus from "./analysisTools/monitoring/KeywordsCensus";
+import KeywordsCensus from "./analysisTools/monitoring/keywordsCensus";
 import OpSecAudit from "./analysisTools/security/opSecAudit";
 
 import Roadmap from "./planningTools/roadmap";
