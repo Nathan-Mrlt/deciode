@@ -96,6 +96,11 @@ export const tools = {
           itemType: "opSecAudit",
           desc: "Le modèle des menaces et la grille de criticité permettent de lister de d'évaluer les risques en matière de sûreté et de sécurité.",
         },
+        {
+          label: "Périmètre du risque",
+          itemType: "riskPerimeter",
+          desc: "Un outil à utiliser dans le prolongement du modèle des menaces et de la grille de criticité pour analyser en profondeur un risque.",
+        },
       ],
     },
   ],

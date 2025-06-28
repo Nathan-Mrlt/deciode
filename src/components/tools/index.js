@@ -9,6 +9,7 @@ import Pestel from "./analysisTools/marketing/Pestel";
 import ChangesIntensity from "./analysisTools/forecast/ChangesIntensity";
 import KeywordsCensus from "./analysisTools/monitoring/keywordsCensus";
 import OpSecAudit from "./analysisTools/security/opSecAudit";
+import RiskPerimeter from "./analysisTools/security/RiskPerimeter";
 
 import Roadmap from "./planningTools/roadmap";
 
@@ -29,6 +30,7 @@ export const TOOLS_REGISTRY = {
   keywordsCensus: KeywordsCensus,
   roadmap: Roadmap,
   opSecAudit: OpSecAudit,
+  riskPerimeter: RiskPerimeter,
 };
 
 export const getToolComponent = (type) => {
