@@ -10,7 +10,7 @@ import ChangesIntensity from "./analysisTools/forecast/ChangesIntensity";
 import KeywordsCensus from "./analysisTools/monitoring/KeywordsCensus";
 import OpSecAudit from "./analysisTools/security/opSecAudit";
 
-import Roadmap from "./planningTools/Roadmap";
+import Roadmap from "./planningTools/roadmap";
 
 import MindMap from "./datavizTools/Mindmap";
 import BarChart from "./datavizTools/BarChart";
