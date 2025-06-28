@@ -155,5 +155,17 @@
     "itemType": "opSecAudit",
     "title": "Audit OpSec",
     "initialValue": []
+  },
+  {
+    "itemType": "riskPerimeter",
+    "title": "Périmètre du risque",
+    "initialValue": {
+      "what": "",
+      "who": "",
+      "where": "",
+      "severity": "",
+      "probability": "",
+      "criticity": "priority"
+    }
   }
 ]
