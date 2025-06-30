@@ -7,11 +7,11 @@ import Bcg2 from "./analysisTools/marketing/Bcg2";
 import CriticalChanges from "./analysisTools/forecast/CriticalChanges";
 import Pestel from "./analysisTools/marketing/Pestel";
 import ChangesIntensity from "./analysisTools/forecast/ChangesIntensity";
-import KeywordsCensus from "./analysisTools/monitoring/keywordsCensus";
-import OpSecAudit from "./analysisTools/security/opSecAudit";
+import KeywordsCensus from "./analysisTools/monitoring/KeywordsCensus";
+import OpSecAudit from "./analysisTools/security/OpSecAudit";
 import RiskPerimeter from "./analysisTools/security/RiskPerimeter";
 
-import Roadmap from "./planningTools/roadmap";
+import Roadmap from "./planningTools/Roadmap";
 
 import MindMap from "./datavizTools/Mindmap";
 import BarChart from "./datavizTools/BarChart";

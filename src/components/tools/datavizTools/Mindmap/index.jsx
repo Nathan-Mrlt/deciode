@@ -14,8 +14,8 @@ import {
 import { Plus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Title } from "../Title";
-import { EditBar } from "../EditBar";
+import { Title } from "@/components/tools/Title";
+import { EditBar } from "@/components/tools/EditBar";
 
 import {
   getDeliverableItem,
@@ -24,8 +24,8 @@ import {
 } from "@/services";
 import { generateId } from "@/utils";
 
-import { CustomNodeView } from "@/components/react-flow/CustomNodeView";
-import { CustomNodeEdit } from "@/components/react-flow/CustomNodeEdit";
+import { CustomNodeView } from "./CustomNodeView";
+import { CustomNodeEdit } from "./CustomNodeEdit";
 
 import debounce from "lodash.debounce";
 
