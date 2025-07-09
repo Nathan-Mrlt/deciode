@@ -167,5 +167,14 @@
       "probability": "",
       "criticity": "priority"
     }
+  },
+  {
+    "itemType": "invisibleChessboards",
+    "title": "Les échiquiers invisibles",
+    "initialValue": {
+      "chessboardScale": null,
+      "nodes": [],
+      "edges": []
+    }
   }
 ]
