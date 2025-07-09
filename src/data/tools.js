@@ -47,6 +47,11 @@ export const tools = {
           itemType: "intentionCapacity",
           desc: "La matrice d'analyse des intentions et des capacités est un outil stratégique qui évalue les concurrents en croisant leurs intentions déclarées ou supposées avec leurs capacités réelles à les mettre en œuvre. Elle permet d'anticiper les mouvements concurrentiels et d'identifier les menaces prioritaires en distinguant les concurrents qui ont à la fois la volonté et les moyens d'agir de ceux qui ne représentent qu'une menace théorique.",
         },
+        {
+          label: "Les échiquiers invisibles",
+          itemType: "invisibleChessboards",
+          desc: "Des échiquiers pour visualiser des acteurs en fonction de leur niveau d'hostilité et d'influence.",
+        },
       ],
     },
     {

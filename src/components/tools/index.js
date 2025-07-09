@@ -10,6 +10,7 @@ import ChangesIntensity from "./analysisTools/forecast/ChangesIntensity";
 import KeywordsCensus from "./analysisTools/monitoring/KeywordsCensus";
 import OpSecAudit from "./analysisTools/security/OpSecAudit";
 import RiskPerimeter from "./analysisTools/security/RiskPerimeter";
+import InvisibleChessboards from "./analysisTools/competitiveIntelligence/InvisibleChessboards";
 
 import Roadmap from "./planningTools/Roadmap";
 
@@ -31,6 +32,7 @@ export const TOOLS_REGISTRY = {
   roadmap: Roadmap,
   opSecAudit: OpSecAudit,
   riskPerimeter: RiskPerimeter,
+  invisibleChessboards: InvisibleChessboards,
 };
 
 export const getToolComponent = (type) => {
