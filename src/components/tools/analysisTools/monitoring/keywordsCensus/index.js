@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Title } from "@/components/tools/Title";
 import { EditBar } from "@/components/tools/EditBar";
 import { Badge } from "@/components/ui/badge";
+import { H2 } from "@/components/ui/Typography";
 
 import { Card, CardHeader, CardContent, CardTitle } from "@/components/ui/card";
 
@@ -140,9 +141,7 @@ export default function KeywordsCensus({
         {editMode ? (
           <Title title={toolTitle} onRename={handleRenameDeliverableItem} />
         ) : (
-          <h2 className="scroll-m-20 text-xl font-semibold tracking-tight mb-2">
-            {toolTitle}
-          </h2>
+          <H2>{toolTitle}</H2>
         )}
         <div className="w-full flex flex-col gap-2">
           {toolData.map((category) => (

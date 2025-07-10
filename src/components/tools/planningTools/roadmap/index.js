@@ -5,6 +5,7 @@ import { CheckIcon, ChevronDownIcon, Hourglass, Ellipsis } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Title } from "@/components/tools/Title";
 import { EditBar } from "@/components/tools/EditBar";
+import { H2 } from "@/components/ui/Typography";
 
 import {
   DropdownMenu,
@@ -138,9 +139,7 @@ export default function Roadmap({
         {editMode ? (
           <Title title={toolTitle} onRename={handleRenameDeliverableItem} />
         ) : (
-          <h2 className="scroll-m-20 text-xl font-semibold tracking-tight mb-2">
-            {toolTitle}
-          </h2>
+          <H2>{toolTitle}</H2>
         )}
         <Timeline defaultValue={0}>
           {toolData.map((item) => (

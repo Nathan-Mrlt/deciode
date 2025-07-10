@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ToolRenderer from "@/components/tools/ToolRenderer";
 import EventsTimeline from "@/app/(general)/deliverable/[id]/components/EventsTimeline";
+import { H1 } from "@/components/ui/Typography";
 
 import { useTabs } from "@/hooks/useTabs";
 import { useDeliverable } from "./useDeliverable";
@@ -35,10 +36,11 @@ export default function DeliverablePage() {
           </Link>
         </Button>
       </div>
-      <div className="w-full md:w-9/10 lg:w-2/3 max-w-4xl bg-white shadow-md rounded-sm min-h-100 flex flex-col items-center m-auto p-8">
-        <h1 className="text-2xl font-bold cursor-text py-0.5 w-full">
+      <div className="w-full md:w-9/10 lg:w-2/3 max-w-4xl bg-white shadow-md rounded-sm min-h-100 flex flex-col items-center m-auto py-14 px-12">
+        <H1>{deliverableName}</H1>
+        {/* <h1 className="text-2xl font-bold cursor-text py-0.5 w-full">
           {deliverableName}
-        </h1>
+        </h1> */}
         <div className="w-full">
           {tabs === "deliverable" &&
             deliverableItems.map((deliverableItem) => (

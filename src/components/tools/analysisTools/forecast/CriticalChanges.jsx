@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Item } from "@/components/tools/Item";
 import { Title } from "@/components/tools/Title";
 import { EditBar } from "@/components/tools/EditBar";
+import { H2 } from "@/components/ui/Typography";
+
 import {
   getDeliverableItem,
   updateDeliverableItem,
@@ -93,9 +95,7 @@ export default function CriticalChanges({
         {editMode ? (
           <Title title={toolTitle} onRename={handleRenameDeliverableItem} />
         ) : (
-          <h2 className="scroll-m-20 text-xl font-semibold tracking-tight mb-2">
-            {toolTitle}
-          </h2>
+          <H2>{toolTitle}</H2>
         )}
         <div className="bg-background rounded-lg shadow-sm overflow-hidden grid auto-rows-min grid-cols-7 border">
           {/* Cellule vide en haut à gauche */}

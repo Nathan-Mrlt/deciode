@@ -9,16 +9,17 @@ import { SelectionDisplay } from "./SelectionDisplay";
 import { CustomEdge } from "./CustomEdge";
 import { ReadableNode } from "./ReadableNode";
 import { EditableNode } from "./EditableNode";
-
-import { Title } from "@/components/tools/Title";
-import { EditBar } from "@/components/tools/EditBar";
-import { Tabs, TabsTrigger, TabsList } from "@/components/ui/tabs";
-import { NewNodeDialog } from "./dialogs/NodeDialogs";
-import { NewEdgeDialog } from "./dialogs/EdgeDialogs";
 import {
   NodeDetailsContainer,
   EdgeDetailsContainer,
 } from "./ElementsContainer";
+import { NewNodeDialog } from "./dialogs/NodeDialogs";
+import { NewEdgeDialog } from "./dialogs/EdgeDialogs";
+
+import { Title } from "@/components/tools/Title";
+import { EditBar } from "@/components/tools/EditBar";
+import { Tabs, TabsTrigger, TabsList } from "@/components/ui/tabs";
+import { H2 } from "@/components/ui/Typography";
 
 import {
   useChessboardSelection,
@@ -161,9 +162,7 @@ export default function InvisibleChessboards({
         {editMode ? (
           <Title title={toolTitle} onRename={onRenameDeliverableItem} />
         ) : (
-          <h2 className="scroll-m-20 text-xl font-semibold tracking-tight mb-2">
-            {toolTitle}
-          </h2>
+          <H2>{toolTitle}</H2>
         )}
         <div
           className={cn(

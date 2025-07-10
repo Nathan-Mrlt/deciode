@@ -3,6 +3,7 @@ import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { Title } from "../Title";
 import { EditBar } from "../EditBar";
+import { H2 } from "@/components/ui/Typography";
 
 import {
   getDeliverableItem,
@@ -257,9 +258,7 @@ export default function BarChart({
         {editMode ? (
           <Title title={toolTitle} onRename={handleRenameDeliverableItem} />
         ) : (
-          <h2 className="scroll-m-20 text-xl font-semibold tracking-tight mb-2">
-            {toolTitle}
-          </h2>
+          <H2>{toolTitle}</H2>
         )}
         {toolData && (
           <ChartContainer

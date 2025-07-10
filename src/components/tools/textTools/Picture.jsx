@@ -3,6 +3,7 @@ import Image from "next/image";
 
 import { Title } from "../Title";
 import { EditBar } from "../EditBar";
+import { H2 } from "@/components/ui/Typography";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -224,9 +225,7 @@ export default function Picture({
   const titleSection = editMode ? (
     <Title title={toolTitle} onRename={handleRenameDeliverableItem} />
   ) : (
-    <h2 className="scroll-m-20 text-xl font-semibold tracking-tight mb-2">
-      {toolTitle}
-    </h2>
+    <H2>{toolTitle}</H2>
   );
 
   return (

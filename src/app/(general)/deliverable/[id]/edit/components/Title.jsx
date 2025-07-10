@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect } from "react";
 import { Pencil } from "lucide-react";
 
+import { H1 } from "@/components/ui/Typography";
+
 import { useAutoResize } from "@/hooks/useAutoResize";
 
 export function DeliverableName({ name, onRename }) {
@@ -50,7 +52,7 @@ export function DeliverableName({ name, onRename }) {
           onChange={(e) => setNewName(e.target.value)}
           onBlur={handleSave}
           onKeyDown={handleKeyDown}
-          className="text-2xl font-bold bg-transparent border-none outline-none focus:outline-none focus:ring-0 p-0 m-0 w-full min-w-0 resize-none overflow-hidden [field-sizing:content]"
+          className="text-4xl font-extrabold tracking-tight text-balance bg-transparent border-none outline-none focus:outline-none focus:ring-0 p-0 m-0 w-full min-w-0 resize-none overflow-hidden [field-sizing:content]"
           style={{
             fontFamily: "inherit",
             //lineHeight: "inherit",
@@ -59,15 +61,18 @@ export function DeliverableName({ name, onRename }) {
         />
       ) : (
         <>
-          <h1
+          <H1 className="w-auto inline" onClick={() => setIsEdit(true)}>
+            {name}
+          </H1>
+          {/* <h1
             className="text-2xl font-bold cursor-text py-0.5 rounded transition-colors inline"
             onClick={() => setIsEdit(true)}
           >
             {name}
-          </h1>
+          </h1> */}
           <Pencil
-            size={16}
-            className="text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer hover:text-gray-600 inline align-middle ml-1 mb-1"
+            size={22}
+            className="text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer hover:text-gray-600 inline align-middle ml-2 mb-3"
             onClick={() => setIsEdit(true)}
           />
         </>

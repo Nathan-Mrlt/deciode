@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Item } from "@/components/tools/Item";
 import { Title } from "@/components/tools/Title";
 import { EditBar } from "@/components/tools/EditBar";
+import { H2 } from "@/components/ui/Typography";
 
 import {
   getDeliverableItem,
@@ -94,34 +95,32 @@ export default function IntentionCapacity({
         {editMode ? (
           <Title title={toolTitle} onRename={handleRenameDeliverableItem} />
         ) : (
-          <h2 className="scroll-m-20 text-xl font-semibold tracking-tight mb-2">
-            {toolTitle}
-          </h2>
+          <H2>{toolTitle}</H2>
         )}
         <div className="bg-background rounded-lg shadow-sm overflow-hidden grid auto-rows-min grid-cols-7 border">
           {/* Cellule vide en haut à gauche */}
           <div className="bg-gray-50 p-3"></div>
 
           {/* En-têtes supérieurs */}
-          <div className="bg-gray-50 text-center col-span-2 p-4 font-semibold border-b border-gray-200">
+          <div className="bg-gray-50 text-sm text-center col-span-2 p-4 font-semibold border-b border-gray-200">
             Intention crédible
           </div>
-          <div className="bg-gray-50 text-center col-span-2 p-4 font-semibold border-b border-gray-200">
+          <div className="bg-gray-50 text-sm text-center col-span-2 p-4 font-semibold border-b border-gray-200">
             Intention non crédible
           </div>
-          <div className="bg-gray-50 text-center col-span-2 p-4 font-semibold border-b border-gray-200">
+          <div className="bg-gray-50 text-sm text-center col-span-2 p-4 font-semibold border-b border-gray-200">
             Pas d'intention
           </div>
 
           {/* En-tête gauche - Capacité crédible */}
-          <div className="bg-gray-50 flex items-center justify-center p-4 font-semibold border-r border-gray-200">
+          <div className="bg-gray-50 text-sm flex items-center justify-center p-4 font-semibold border-r border-gray-200">
             Capacité crédible
           </div>
 
           {/* Quadrants principaux */}
           {/* Spécialisation */}
           <div className="min-h-60 col-span-2 p-4 flex flex-col justify-between transition-all hover:bg-gray-50">
-            <h3 className="font-semibold py-2 text-sm uppercase text-gray-800 border-b border-gray-200 mb-2">
+            <h3 className="font-semibold py-2 text-xs uppercase text-gray-800 border-b border-gray-200 mb-2">
               Menace réelle
             </h3>
             <ul className="space-y-2 flex-grow">
@@ -150,7 +149,7 @@ export default function IntentionCapacity({
 
           {/* Fragmentation */}
           <div className="min-h-60 col-span-2 p-4 flex flex-col justify-between transition-all hover:bg-gray-50">
-            <h3 className="font-semibold py-2 text-sm uppercase text-gray-800 border-b border-gray-200 mb-2">
+            <h3 className="font-semibold py-2 text-xs uppercase text-gray-800 border-b border-gray-200 mb-2">
               Dissimulation, lacunes
             </h3>
             <ul className="space-y-2 flex-grow">
@@ -179,7 +178,7 @@ export default function IntentionCapacity({
 
           {/* Fragmentation */}
           <div className="min-h-60 col-span-2 p-4 flex flex-col justify-between transition-all hover:bg-gray-50">
-            <h3 className="font-semibold py-2 text-sm uppercase text-gray-800 border-b border-gray-200 mb-2">
+            <h3 className="font-semibold py-2 text-xs uppercase text-gray-800 border-b border-gray-200 mb-2">
               Entente, intention à venir
             </h3>
             <ul className="space-y-2 flex-grow">
@@ -207,14 +206,14 @@ export default function IntentionCapacity({
           </div>
 
           {/* En-tête gauche - Pas de différenciation */}
-          <div className="bg-gray-50 flex items-center justify-center p-4 font-semibold border-r border-gray-200">
+          <div className="bg-gray-50 text-sm flex items-center justify-center p-4 font-semibold border-r border-gray-200">
             Capacité non crédible
           </div>
 
           {/* Volume */}
           <div className="min-h-60 col-span-2 p-4 flex flex-col justify-between transition-all hover:bg-gray-50">
-            <h3 className="font-semibold py-2 text-sm uppercase text-gray-800 border-b border-gray-200 mb-2">
-              Développement secret, leurre
+            <h3 className="font-semibold py-2 text-xs uppercase text-gray-800 border-b border-gray-200 mb-2">
+              Leurre
             </h3>
             <ul className="space-y-2 flex-grow">
               {toolData?.covertDevs.map((covertDev) => (
@@ -242,7 +241,7 @@ export default function IntentionCapacity({
 
           {/* Impasse */}
           <div className="min-h-60 col-span-2 p-4 flex flex-col justify-between transition-all hover:bg-gray-50">
-            <h3 className="font-semibold py-2 text-sm uppercase text-gray-800 border-b border-gray-200 mb-2">
+            <h3 className="font-semibold py-2 text-xs uppercase text-gray-800 border-b border-gray-200 mb-2">
               Absence
             </h3>
             <ul className="space-y-2 flex-grow">
@@ -271,7 +270,7 @@ export default function IntentionCapacity({
 
           {/* Impasse */}
           <div className="min-h-60 col-span-2 p-4 flex flex-col justify-between transition-all hover:bg-gray-50">
-            <h3 className="font-semibold py-2 text-sm uppercase text-gray-800 border-b border-gray-200 mb-2">
+            <h3 className="font-semibold py-2 text-xs uppercase text-gray-800 border-b border-gray-200 mb-2">
               Faible menace
             </h3>
             <ul className="space-y-2 flex-grow">
@@ -299,13 +298,13 @@ export default function IntentionCapacity({
           </div>
 
           {/* En-tête gauche - Pas de différenciation */}
-          <div className="bg-gray-50 flex items-center justify-center p-4 font-semibold border-r border-gray-200">
+          <div className="bg-gray-50 text-sm flex items-center justify-center p-4 font-semibold border-r border-gray-200">
             Pas de capacité
           </div>
 
           {/* Volume */}
           <div className="min-h-60 col-span-2 p-4 flex flex-col justify-between transition-all hover:bg-gray-50">
-            <h3 className="font-semibold py-2 text-sm uppercase text-gray-800 border-b border-gray-200 mb-2">
+            <h3 className="font-semibold py-2 text-xs uppercase text-gray-800 border-b border-gray-200 mb-2">
               Leurre, partenariat
             </h3>
             <ul className="space-y-2 flex-grow">
@@ -334,7 +333,7 @@ export default function IntentionCapacity({
 
           {/* Impasse */}
           <div className="min-h-60 col-span-2 p-4 flex flex-col justify-between transition-all hover:bg-gray-50">
-            <h3 className="font-semibold py-2 text-sm uppercase text-gray-800 border-b border-gray-200 mb-2">
+            <h3 className="font-semibold py-2 text-xs uppercase text-gray-800 border-b border-gray-200 mb-2">
               Très faible
             </h3>
             <ul className="space-y-2 flex-grow">
@@ -363,7 +362,7 @@ export default function IntentionCapacity({
 
           {/* Impasse */}
           <div className="min-h-60 col-span-2 p-4 flex flex-col justify-between transition-all hover:bg-gray-50">
-            <h3 className="font-semibold py-2 text-sm uppercase text-gray-800 border-b border-gray-200 mb-2">
+            <h3 className="font-semibold py-2 text-xs uppercase text-gray-800 border-b border-gray-200 mb-2">
               Absence de menace
             </h3>
             <ul className="space-y-2 flex-grow">

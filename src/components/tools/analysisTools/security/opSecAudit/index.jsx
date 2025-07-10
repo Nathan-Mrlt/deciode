@@ -4,6 +4,7 @@ import { NewThreatDialog } from "./NewThreatDialog";
 import { ThreatsModelTable } from "./ThreatsModelTable";
 import { CriticityGrid } from "./CriticityGrid";
 import { EditBar } from "@/components/tools/EditBar";
+import { H2 } from "@/components/ui/Typography";
 
 import {
   getDeliverableItem,
@@ -88,9 +89,7 @@ export default function OpSecAudit({
         />
       )}
       <div className="w-full flex flex-col gap-4">
-        <h2 className="scroll-m-20 text-xl font-semibold tracking-tight mb-2">
-          Modèle des menaces
-        </h2>
+        <H2>Modèle des menaces</H2>
         <ThreatsModelTable
           data={toolData}
           editMode={editMode}
@@ -98,9 +97,7 @@ export default function OpSecAudit({
           onChangeThreat={handleChangeThreat}
           onDeleteThreat={handleDeleteThreat}
         />
-        <h2 className="scroll-m-20 text-xl font-semibold tracking-tight mb-2">
-          Grille de criticité
-        </h2>
+        <H2>Grille de criticité</H2>
         <CriticityGrid data={toolData} />
       </div>
     </div>

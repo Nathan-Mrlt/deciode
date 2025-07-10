@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Item } from "@/components/tools/Item";
 import { Title } from "@/components/tools/Title";
 import { EditBar } from "@/components/tools/EditBar";
+import { H2 } from "@/components/ui/Typography";
 
 import {
   getDeliverableItem,
@@ -95,9 +96,7 @@ export default function ChangesIntensity({
         {editMode ? (
           <Title title={toolTitle} onRename={handleRenameDeliverableItem} />
         ) : (
-          <h2 className="scroll-m-20 text-xl font-semibold tracking-tight mb-2">
-            {toolTitle}
-          </h2>
+          <H2>{toolTitle}</H2>
         )}
         <div className="w-full flex flex-col gap-4">
           <div className="bg-background overflow-hidden grid auto-rows-min grid-cols-3 gap-2">

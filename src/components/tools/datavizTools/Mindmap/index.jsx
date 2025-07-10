@@ -16,6 +16,7 @@ import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Title } from "@/components/tools/Title";
 import { EditBar } from "@/components/tools/EditBar";
+import { H2 } from "@/components/ui/Typography";
 
 import {
   getDeliverableItem,
@@ -212,9 +213,7 @@ export default function MindMap({
         {editMode ? (
           <Title title={toolTitle} onRename={handleRenameDeliverableItem} />
         ) : (
-          <h2 className="scroll-m-20 text-xl font-semibold tracking-tight mb-2">
-            {toolTitle}
-          </h2>
+          <H2>{toolTitle}</H2>
         )}
         <div className="w-full h-[500px] relative">
           {editMode && (

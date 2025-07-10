@@ -73,7 +73,7 @@ export default function EditDeliverablePage() {
           )}
         </div>
       </div>
-      <div className="w-full md:w-9/10 lg:w-2/3 max-w-4xl bg-white shadow-md rounded-sm min-h-100 flex flex-col items-center m-auto p-8">
+      <div className="w-full md:w-9/10 lg:w-2/3 max-w-4xl bg-white shadow-md rounded-sm min-h-100 flex flex-col items-center m-auto py-14 px-12">
         <DeliverableName
           name={deliverableName}
           onRename={onRenameDeliverable}
